@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page.title }} - Lea Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/project_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    {% include 'base/navbar.html' %}
+
+    <div class="container">
+        <!-- Header -->
+        <div class="project-header">
+            <h1>{{ page.title }}</h1>
+        </div>
+
+        <!-- Main Dashboard Image -->
+        <div class="dashboard-container">
+            <img src="{{ url_for('static', filename=page.meta.dashboard_image) }}" alt="Dashboard">
+        </div>
+
+        <!-- Context Section -->
+        <div class="context-section">
+            <h2 class="context-title">{{ page.context_title|safe }}</h2>
+            <p class="context-intro">
+                {{ page.summary }}
+            </p>
+
+            <!-- Tabs Navigation (Outside Box) -->
+            <div class="tabs-nav">
+                {% for tab in page.tabs %}
+                <button class="tab-btn {% if loop.first %}active{% endif %}" onclick="openTab(event, 'tab-{{ loop.index }}')">
+                    {{ tab.name }}
+                </button>
+                {% endfor %}
+            </div>
+
+            <!-- Tabs Content (Inside Glass Box) -->
+            <div class="tabs-container">
+                {% for tab in page.tabs %}
+                <div id="tab-{{ loop.index }}" class="tab-content {% if loop.first %}active{% endif %} {% if tab.name == 'Dataset' %}dataset-tab{% endif %}">
+                    <div class="tab-column">
+                        {{ tab.content|safe }}
+                    </div>
+                    <div class="tab-column">
+                        {% if tab.name == 'Dataset' and dataset %}
+                            <div class="table-wrapper">
+                                <table class="dataset-table">
+                                    <thead>
+                                        <tr>
+                                            {% for col in dataset.columns %}
+                                            <th>{{ col }}</th>
+                                            {% endfor %}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for row in dataset.rows %}
+                                        <tr>
+                                            {% for cell in row %}
+                                            <td>{{ cell }}</td>
+                                            {% endfor %}
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            {{ tab.content_col2|safe }}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer place here if needed, but not forcing base/footer.html if it's broken -->
+    
+    <script>
+        function openTab(evt, tabId) {
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            var tabBtns = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>

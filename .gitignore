@@ -1,0 +1,4 @@
+.venv
+.env
+stderr.log
+stdout.log

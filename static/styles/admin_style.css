@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Glacial+Indifference&display=swap');
+
+/* --- 1. GLOBAL SETTINGS --- */
+body {
+    font-family: "Glacial Indifference", Arial, sans-serif !important;
+    background-image: url('../image/back1.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+    color: #e0e0e0;
+}
+
+/* Force Full Width */
+.container {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+}
+
+h1, h2, h3, h4, .admin-title {
+    color: #fff !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(224, 170, 255, 0.3);
+}
+
+/* --- 2. NAVBAR --- */
+.navbar {
+    border-radius: 0 !important;
+    margin-bottom: 60px !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.navbar > .container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 15px !important;
+}
+
+.navbar-header, .navbar-collapse, .navbar-nav {
+    float: none !important;
+    margin: 0 !important;
+    display: flex !important;
+}
+
+/* Brand (Logo) */
+.navbar-inverse .navbar-brand {
+    color: #E0AAFF !important;
+    font-size: 28px;
+    text-shadow: 0 0 15px rgba(224, 170, 255, 0.8);
+    padding: 15px 0 !important;
+    height: auto !important;
+}
+
+/* Menu Items (Right Aligned) */
+.navbar-collapse {
+    flex-grow: 1 !important;
+    justify-content: flex-end !important;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+    color: #e0e0e0 !important;
+    font-size: 17px;
+    padding: 20px 25px !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar-inverse .navbar-nav > .active > a {
+    color: #fff !important;
+    background-color: transparent !important;
+    text-shadow: 0 0 15px #E0AAFF;
+    box-shadow: inset 0 -3px 0 #E0AAFF;
+}
+
+/* Hide Home Button */
+.navbar-nav > li:first-child {
+    display: none !important;
+}
+
+/* --- 3. PANELS (Glassmorphism) --- */
+.panel {
+    background: rgba(20, 20, 20, 0.85) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(168, 85, 247, 0.3) !important;
+    margin-top: 20px;
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+.panel-heading {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background-image: none !important;
+    padding: 15px !important;
+}
+
+.panel-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.panel-body {
+    padding: 30px 15px !important;
+}
+
+/* Specific Panel Colors */
+.panel-info > .panel-heading { background-color: rgba(123, 31, 162, 0.6) !important; color: #fff !important; }
+.panel-warning > .panel-heading { background-color: rgba(255, 143, 0, 0.6) !important; color: #fff !important; }
+.panel-success > .panel-heading { background-color: rgba(46, 125, 50, 0.6) !important; color: #fff !important; }
+
+/* --- 4. TABLES --- */
+.table {
+    margin-bottom: 0 !important;
+    color: #fff !important;
+    background: transparent !important;
+}
+
+.table thead th {
+    background-color: rgba(168, 85, 247, 0.6) !important;
+    border-bottom: 2px solid #E0AAFF !important;
+    color: #fff !important;
+    padding: 15px !important;
+}
+
+.table tbody td {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 15px !important;
+    font-size: 14px;
+    vertical-align: middle !important;
+    color: #ffffff !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: rgba(168, 85, 247, 0.15) !important;
+}
+
+/* Links & Icons in Tables */
+.table tbody td a, .table td .fa {
+    color: #E0AAFF !important;
+}
+
+.table tbody td a { text-decoration: underline; }
+
+/* --- 5. DASHBOARD STATS --- */
+h2.text-center {
+    font-size: 36px;
+    margin-bottom: 40px !important;
+    text-align: center !important;
+}
+
+/* Centering Stats Columns */
+.panel-body .row [class*="col-"] {
+    text-align: center !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Large Numbers */
+.panel-body h1 {
+    font-size: 56px !important;
+    margin: 15px 0 20px 0 !important;
+    width: 100% !important;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Stats Labels */
+.panel-body p {
+    font-size: 16px !important;
+    font-weight: 500;
+    margin-bottom: 10px;
+    width: 100% !important;
+    text-align: center !important;
+}
+
+.panel-body p.text-muted { color: #ccc !important; }
+.panel-body p.text-danger { color: #ff5252 !important; }
+.panel-body p.text-success { color: #69f0ae !important; }
+
+/* Custom Vertical Divider Class */
+.col-border-right {
+    border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* --- 6. BUTTONS & TABS --- */
+.btn {
+    border-radius: 4px !important;
+    border: none !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.btn-primary { background: linear-gradient(45deg, #7b1fa2, #4a148c) !important; }
+.btn-default { background: rgba(255, 255, 255, 0.1) !important; color: #fff !important; }
+.btn-default:hover { color: #E0AAFF !important; border: 1px solid #E0AAFF !important; }
+
+.nav-tabs {
+    border-bottom: 2px solid rgba(224, 170, 255, 0.3) !important;
+    margin-bottom: 20px !important;
+}
+
+.nav-tabs > li > a {
+    color: #ccc !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.nav-tabs > li.active > a {
+    color: #E0AAFF !important;
+    background: rgba(224, 170, 255, 0.1) !important;
+    box-shadow: inset 0 -3px 0 #E0AAFF;
+}

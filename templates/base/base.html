@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LeaWeb{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Glacial+Indifference&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: "Glacial Indifference", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Optional: Add background image from other pages if needed, 
+               but dashboard usually has a dark clean background or specific one.
+               Let's keep it dark for now or use the common one. */
+            background-image: url("{{ url_for('static', filename='image/back6.jpg') }}");
+            background-attachment: fixed;
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* Ensure content doesn't get hidden behind fixed navbar if any */
+        .content-wrapper {
+            padding-top: 80px; /* Adjust based on navbar height */
+            min-height: 100vh;
+        }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% include 'base/navbar.html' %}
+
+    <div class="content-wrapper">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages" style="position: fixed; top: 100px; right: 20px; z-index: 9999;">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" style="background: rgba(30,30,30,0.9); border-left: 4px solid #a855f7; padding: 15px 20px; margin-bottom: 10px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); animation: slideIn 0.3s ease-out;">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+            <style>
+                @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+            </style>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    {% include 'base/footer.html' ignore missing %}
+</body>
+</html>

@@ -1,0 +1,311 @@
+{% extends "base/base.html" %}
+
+{% block head %}
+<!-- Plotly.js -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<style>
+    /* Container & Layout */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr; /* 2 Columns: Left (Profile/History) - Right (Streak/Rank) */
+        gap: 20px;
+        padding: 40px 10%;
+    }
+    
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+        background: rgba(30, 30, 30, 0.6);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 25px;
+        color: #fff;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #d8b4fe;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 10px;
+    }
+
+    /* Container 1: Profile */
+    .profile-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .profile-avatar {
+        width: 100px; height: 100px;
+        border-radius: 50%;
+        border: 3px solid #a855f7;
+        margin: 0 auto 15px;
+        overflow: hidden;
+    }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { font-size: 24px; font-weight: bold; margin: 0; }
+    .profile-email { color: #aaa; font-size: 14px; margin-top: 5px; }
+
+    /* Container 2: Streak */
+    .streak-big {
+        font-size: 48px;
+        font-weight: bold;
+        color: #a855f7;
+        text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    }
+    .streak-label { color: #ddd; font-size: 14px; text-transform: uppercase; }
+
+    /* Container 3 & 4 & 5: Tables */
+    .glass-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+    .glass-table th {
+        text-align: left;
+        color: #888;
+        padding: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .glass-table td {
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        color: #eee;
+    }
+    .glass-table tr:last-child td { border-bottom: none; }
+    
+    .status-badge {
+        padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: bold;
+    }
+    .status-passed { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .status-pending { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+    .status-replied { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+
+    /* Ranking specific */
+    .rank-row.current-user {
+        background: rgba(168, 85, 247, 0.2);
+        border: 1px solid #a855f7;
+    }
+    .rank-num { font-weight: bold; width: 30px; display: inline-block; }
+    .rank-1 { color: #f1c40f; text-shadow: 0 0 5px #f1c40f; }
+    .rank-2 { color: #bdc3c7; }
+    .rank-3 { color: #cd7f32; }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    
+    <!-- 1. USER PROFILE -->
+    <div class="glass-card">
+        <div class="card-title">Profile</div>
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <img src="{{ user.avatar_url }}" alt="Avatar">
+            </div>
+            <h2 class="profile-name">{{ user.user_name }}</h2>
+            <p class="profile-email">{{ user.email }}</p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <div style="text-align: center;">
+                <div style="font-size: 20px; font-weight: bold; color: #fff;">{{ passed }}</div>
+                <div style="font-size: 12px; color: #888;">SOLVED</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 20px; font-weight: bold; color: #d8b4fe;">#{{ rank }}</div>
+                <div style="font-size: 12px; color: #888;">RANK</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STREAK & CHART -->
+    <div class="glass-card">
+        <div class="card-title">Activity Streak</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <div>
+                <div class="streak-big">{{ streak }} <span style="font-size:20px;">🔥</span></div>
+                <div class="streak-label">Current Day Streak</div>
+            </div>
+            <div style="text-align: right; color: #888; font-size: 13px;">
+                Keep going to maintain your streak!
+            </div>
+        </div>
+        <!-- Chart Area -->
+        <div id="activityChart" style="width: 100%; height: 200px;"></div>
+    </div>
+
+    <!-- 3. CHALLENGE HISTORY -->
+    <div class="glass-card">
+        <div class="card-title">Solved Challenges ({{ passed }})</div>
+        <div style="overflow-y: auto; max-height: 300px; padding-right: 5px;">
+            {% if history %}
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Challenge</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in history %}
+                    <tr>
+                        <td>{{ h.date.strftime('%d/%m/%Y') }}</td>
+                        <td style="font-weight: 500; color: #fff;">{{ h.title }}</td>
+                        <td><span class="status-badge status-passed">PASSED</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="text-align: center; color: #666; margin-top: 20px;">No challenges solved yet.</p>
+            {% endif %}
+        </div>
+        <div style="margin-top: 15px; text-align: center;">
+            <a href="{{ url_for('excel_challenge_list') }}" style="color: #a855f7; text-decoration: none; font-size: 14px;">View All Challenges →</a>
+        </div>
+    </div>
+
+    <!-- 4. LEADERBOARD -->
+    <div class="glass-card">
+        <div class="card-title">Top 10 Leaders</div>
+        <div style="overflow-y: auto; max-height: 300px;">
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        <th>User</th>
+                        <th style="text-align: right;">Solved</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in top_users %}
+                    <tr class="rank-row">
+                        <td>
+                            <span class="rank-num rank-{{ loop.index }}">{{ loop.index }}</span>
+                        </td>
+                        <td style="display: flex; align-items: center; gap: 10px;">
+                            <img src="{{ u.avatar_url }}" style="width: 24px; height: 24px; border-radius: 50%;">
+                            {{ u.user_name }}
+                        </td>
+                        <td style="text-align: right; font-weight: bold; color: #d8b4fe;">{{ u.score }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Current User Rank Sticky Footer -->
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(168, 85, 247, 0.1); padding: 10px; border-radius: 8px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-weight: bold; color: #fff;">#{{ rank }}</span>
+                    <img src="{{ user.avatar_url }}" style="width: 24px; height: 24px; border-radius: 50%;">
+                    <span>You</span>
+                </div>
+                <span style="font-weight: bold; color: #d8b4fe;">{{ passed }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. CONTACT HISTORY (Full Width) -->
+    <div class="glass-card full-width">
+        <div class="card-title">Service Requests History</div>
+        {% if contacts %}
+        <table class="glass-table">
+            <thead>
+                <tr>
+                    <th>Date Sent</th>
+                    <th>Project Name</th>
+                    <th>Note</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in contacts %}
+                <tr>
+                    <td>{{ c.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td style="font-weight: bold;">{{ c.dashboard_name or 'N/A' }}</td>
+                    <td style="color: #aaa; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ c.note }}</td>
+                    <td>
+                        {% if 'liên hệ' in c.status|lower %}
+                            <span class="status-badge status-replied">{{ c.status }}</span>
+                        {% else %}
+                            <span class="status-badge status-pending">{{ c.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if 'liên hệ' in c.status|lower %}
+                            <span style="color: #ccc; font-size: 12px;">Check your email ✉</span>
+                        {% else %}
+                            <span style="color: #666; font-size: 12px;">Wait for response</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div style="text-align: center; padding: 30px; color: #666;">
+            <p>You haven't sent any requests yet.</p>
+            <a href="{{ url_for('contact') }}" class="btn-primary" style="color: #a855f7;">Create New Request</a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+    // Init Activity Chart
+    const dates = JSON.parse('{{ chart_dates | safe }}');
+    const hours = JSON.parse('{{ chart_hours | safe }}');
+
+    if (dates.length > 0) {
+        const trace = {
+            x: dates,
+            y: hours,
+            type: 'bar',
+            marker: {
+                color: '#a855f7',
+                opacity: 0.8
+            }
+        };
+
+        const layout = {
+            margin: { t: 10, b: 30, l: 30, r: 10 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            xaxis: { 
+                color: '#888',
+                showgrid: false
+            },
+            yaxis: { 
+                color: '#888', 
+                showgrid: true,
+                gridcolor: 'rgba(255,255,255,0.05)',
+                title: 'Hours'
+            },
+            height: 200
+        };
+
+        Plotly.newPlot('activityChart', [trace], layout, {displayModeBar: false, responsive: true});
+    } else {
+        document.getElementById('activityChart').innerHTML = 
+            '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#555;">No activity data available</div>';
+    }
+</script>
+{% endblock %}

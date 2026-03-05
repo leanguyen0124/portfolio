@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <style>
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #000 !important;
+            color: white;
+            font-family: "Glacial Indifference", Arial, sans-serif;
+            background-image: url('{{ url_for('static', filename='image/back1.jpg') }}');
+            background-attachment: fixed;
+            background-size: 115%; 
+            background-position: -50px; 
+            margin: 0;
+            position: relative;
+        }
+        .text-highlight {
+            color: #d8b4fe;
+            text-shadow: 0 0 20px rgba(216, 180, 254, 0.8);
+        }
+        .text-bold { font-weight: bold; }
+        .text-normal { font-weight: normal;}
+        .mt-20 { margin-top: 20px; }
+        .mt-40 { margin-top: 40px; }
+        .w-fit { width: fit-content; }
+        .cursor-pointer { cursor: pointer; }
+        .hero-title, .hero-subtitle {
+            font-size: 64px;
+            margin-bottom: 30px;
+            font-family: 'Glacial Indifference', sans-serif;
+        }
+        .section-heading {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 40px;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+        .redirect-btn {
+            display: inline-block;
+            padding: 12px 40px;
+            color: white; 
+            text-decoration: none;
+            border: 2px solid #C084FC; 
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: rgba(192, 132, 252, 0.1);
+            transition: all 0.3s ease;
+            text-shadow: 0 0 8px rgba(224, 170, 255, 0.8);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+        .redirect-btn:hover {
+            background: rgba(192, 132, 252, 0.2);
+            box-shadow: 0 0 25px rgba(192, 132, 252, 0.7), inset 0 0 10px rgba(192, 132, 252, 0.3);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+        .full-screen-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding: 100px 0;
+            background-color: transparent; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        .container-hero {
+            min-height: 100vh;
+            padding: 0;
+        }
+        .container-standard {
+            padding: 150px 10%;
+        }
+        .image-text {
+            position: relative;
+            padding-left: 10%;
+            text-align: left;
+            z-index: 2;
+        }
+        .block-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            position: relative; 
+            z-index: 2;
+        }
+        .block {
+            border: 2px solid #a855f7;
+            border-radius: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            min-height: 200px;
+            position: relative;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+            transition: transform 0.3s;
+            z-index: 2;
+        }
+        .block:hover {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+            transform: translateY(-5px);
+        }
+        .block-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 120px;
+        }
+        .block-title {
+            color: #d8b4fe;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-left: 5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px rgba(216, 180, 254, 0.5);
+        }
+        .skill-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 120px;
+        }
+        .skill-level {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+            margin-left: 10px;
+        }
+        .level-row {
+            display: flex;
+            gap: 8px;
+        }
+        .level-row span {
+            width: 28px;
+            height: 28px;
+            background: #222;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .level-row span.active {
+            background: #d8b4fe;
+            box-shadow: 0 0 5px #d8b4fe;
+        }
+        .tool-icon-container {
+            display: flex;
+            gap: 15px;
+        }
+        .tool-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .tool-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .note {
+            margin-top: 15px;
+            font-size: 15px;
+            text-align: right;
+            color: #ccc;
+        }
+        .note em {
+            display: block;
+        }
+        .portfolio-slider-wrapper {
+            position: relative; 
+            width: 100%; 
+            overflow: visible;
+            z-index: 2;
+        }
+        .portfolio-slider-wrapper:hover .slider-btn { opacity: 1; }
+        .slider-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            color: white; border: none;
+            background: transparent; font-size: 30px;
+            padding: 5px; font-size: 24px; cursor: pointer;
+            z-index: 10001; border-radius: 50%;
+            transition: 0.3s; opacity: 0;
+        }
+        .slider-btn:hover {
+            background: none;
+            color: #d8b4fe;
+        }
+        .slider-btn.prev { left: 20px; }
+        .slider-btn.next { right: 20px; }
+        .portfolio-preview-row {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            height: 500px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 40px 10% 0px 10%; 
+            scrollbar-width: none;
+        }
+        .portfolio-preview-row::-webkit-scrollbar { display: none; }
+        .portfolio-card {
+            flex: 0 0 600px;
+            height: 350px;
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: block;
+            text-decoration: none;
+        }
+        .portfolio-card:hover {
+            transform: scale(1.01);
+            border-color: #d8b4fe;
+            box-shadow: 0 0 25px rgba(216, 180, 254, 0.7);
+            z-index: 10000;
+        }
+        .portfolio-card img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .project-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 15px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white; font-weight: bold; opacity: 0; transition: 0.3s;
+        }
+        .portfolio-card:hover .project-overlay { opacity: 1; }
+        .video-modal {
+            display: none; 
+            position: fixed; 
+            z-index: 9999; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.9); 
+            justify-content: center; 
+            align-items: center;
+        }
+        .video-content {
+            position: relative;
+            width: 80%;
+            max-width: 900px;
+            box-shadow: 0 0 20px rgba(216, 180, 254, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .close-video {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-video:hover { color: #d8b4fe; }
+    </style>
+</head>
+<body>
+    {% include 'base/navbar.html' %}
+    <div class="full-screen-container container-hero">
+        <div class="image-text"> 
+            <h1 class="hero-title text-normal">Hello,</h1>
+            <h2 class="hero-title text-bold">
+                I'm <span class="text-highlight">Lea Nguyen</span>
+            </h2>
+            <h3 class="hero-subtitle text-normal">Welcome to my data universe</h3>
+            <a href="{{ url_for('portfolio') }}" class="redirect-btn mt-20">LET'S EXPLORE</a>
+        </div>  
+    </div>
+    <div class="full-screen-container container-standard">
+        <h2 class="section-heading">
+            <span class="text-highlight text-bold">SKILLS</span> AND TOOLS
+        </h2>
+        <div class="block-grid">
+            <div class="block">
+                <div class="block-title">DATABASES</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon">
+                        <img src="{{ url_for('static', filename='tools/sql.png') }}" alt="SQL Server" style="height: 100px;">
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="block-title">BI TOOLS</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span ></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon-container">
+                        <div class="tool-icon">
+                            <img src="{{ url_for('static', filename='tools/tableu.jpg') }}" alt="Tableau" style="height: 35px; margin-right: 5px;">
+                        </div>
+                        <div class="tool-icon">
+                            <img src="{{ url_for('static', filename='tools/powerbi.png') }}" alt="Power BI" style="height: 35px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="block-title">EXCEL</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span class="active"></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon">
+                        <img src="{{ url_for('static', filename='tools/excel.png') }}" alt="Excel" style="height: 60px;">
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="block-title">CODING</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon">
+                        <img src="{{ url_for('static', filename='tools/python.png') }}" alt="Python" style="height: 60px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="note">
+            <em>* Skill levels are self-assessed based on experience and proficiency.</em>
+            <em>* Click on the tools to see how I applied them in my projects.</em>
+        </div>
+    </div>
+    <div class="full-screen-container" style="padding: 150px 0;">
+        <div style="padding: 0 10%;">
+            <h2 class="section-heading">
+                Take a look at what <span class="text-highlight text-bold">I have created</span>
+            </h2>
+        </div>
+        <div class="portfolio-slider-wrapper">
+            <button class="slider-btn prev" id="sliderPrevBtn">&#10094;</button>
+            <div class="portfolio-preview-row" id="portfolioRow">
+                <a href="{{ url_for('airbnb_project') }}" class="portfolio-card">
+                    <img src="{{ url_for('static', filename='Projects/AirBnB.png') }}" alt="AirBnB Booking Analysis">
+                    <div class="project-overlay">AirBnB Booking Analysis</div>
+                </a>
+                <a href="{{ url_for('samsung_price_project') }}" class="portfolio-card">
+                    <img src="{{ url_for('static', filename='Projects/Price_analys.png') }}" alt="Samsung Price Analysis">
+                    <div class="project-overlay">Samsung Price Analysis</div>
+                </a>
+                <a href="{{ url_for('croma_project') }}" class="portfolio-card">
+                    <img src="{{ url_for('static', filename='Projects/Croma.png') }}" alt="Croma Retail Analysis">
+                    <div class="project-overlay">Croma Retail Analysis</div>
+                </a>
+                <a href="{{ url_for('uber_booking_project') }}" class="portfolio-card">
+                    <img src="{{ url_for('static', filename='Projects/Uber.png') }}" alt="Uber Booking Trends">
+                    <div class="project-overlay">Uber Booking Trends</div>
+                </a>
+            </div>
+            <button class="slider-btn next" id="sliderNextBtn">&#10095;</button>
+        </div>
+        <div style="padding: 0 10%; margin-top: -20px">
+            <a href="{{ url_for('portfolio') }}" class="redirect-btn">SEE MORE</a>
+        </div>
+    </div>
+    <div class="full-screen-container container-standard">
+        <h2 class="section-heading">
+            See how you can <span class="text-highlight text-bold">practice Excel</span> to create your own dashboard
+        </h2>
+        <div class="block-grid">
+            <div class="block">
+                <div class="block-title">Interactive Spreadsheet</div>
+                <div class="note" style="text-align: left; margin-top: 5px;">Practice directly in the browser</div>
+            </div>
+            <div class="block">
+                <div class="block-title">Real-time Feedback</div>
+                <div class="note" style="text-align: left; margin-top: 5px;">Instant validation of your formulas</div>
+            </div>
+            <div class="block">
+                <div class="block-title">Curated Challenges</div>
+                <div class="note" style="text-align: left; margin-top: 5px;">From basic to advanced scenarios</div>
+            </div>
+            <div class="block cursor-pointer" onclick="window.location.href='{{ url_for('excel_challenge_list') }}'">
+                <div class="block-title">Start Practice Now <span class="font-20" style="font-size: 20px;">▶</span></div>
+            </div>
+        </div>
+        <a href="{{ url_for('excel_challenge_list') }}" class="redirect-btn mt-40 w-fit">Let's practice</a>
+    </div>
+    <div class="full-screen-container container-standard">
+        <h2 class="section-heading">
+            Now, let's talk about <span class="text-highlight text-bold">your project</span>
+        </h2>
+        <div class="block-grid">
+            <div class="block">
+                <div class="block-title">Field name & about is enough</div>
+            </div>
+            <div class="block">
+                <div class="block-title">Use AI to suggest KPI & chart</div>
+            </div>
+            <div class="block cursor-pointer" id="videoModalTrigger">
+                <div class="block-title">Live dashboard demo <span class="font-20">▶</span></div>
+            </div>
+            <div class="block">
+                <div class="block-title">Detailed talk about your need</div>
+            </div>
+        </div>
+        <div class="note">    <em> * Click on the cards to see demo  </em>  </div>
+        <a href="{{ url_for('contact') }}" class="redirect-btn mt-40 w-fit">Let's work together</a>
+    </div>
+    <div style="scroll-snap-align: end;">
+        {% include 'base/footer.html' %}
+    </div>
+    <div id="videoModal" class="video-modal">
+        <div class="video-content" id="videoModalContent">
+            <span class="close-video" id="videoModalClose">&times;</span>
+            <video id="promoVideo" width="100%" controls style="border-radius: 15px; display: block;">
+                <source src="{{ url_for('static', filename='Videos/Vid1.mp4') }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <script>
+        class VideoModal {
+            constructor(modalId, videoId, triggerId, closeBtnId, contentId) {
+                this.modal = document.getElementById(modalId);
+                this.video = document.getElementById(videoId);
+                this.trigger = document.getElementById(triggerId);
+                this.closeBtn = document.getElementById(closeBtnId);
+                this.content = document.getElementById(contentId);
+                this.init();
+            }
+            init() {
+                if (!this.modal || !this.trigger) return;
+                this.trigger.addEventListener('click', () => this.open());
+                this.closeBtn.addEventListener('click', () => this.close());
+                this.modal.addEventListener('click', (e) => {
+                    if (e.target === this.modal) this.close();
+                });
+                this.content.addEventListener('click', (e) => e.stopPropagation());
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === "Escape") this.close();
+                });
+            }
+            open() {
+                this.modal.style.display = "flex";
+                this.video.play();
+            }
+            close() {
+                this.modal.style.display = "none";
+                this.video.pause();
+                this.video.currentTime = 0;
+            }
+        }
+        class PortfolioSlider {
+            constructor(containerId, prevBtnId, nextBtnId) {
+                this.container = document.getElementById(containerId);
+                this.prevBtn = document.getElementById(prevBtnId);
+                this.nextBtn = document.getElementById(nextBtnId);
+                this.scrollAmount = 400;
+                this.init();
+            }
+            init() {
+                if (!this.container || !this.prevBtn || !this.nextBtn) return;
+                this.prevBtn.addEventListener('click', () => {
+                    this.container.scrollBy({ left: -this.scrollAmount, behavior: 'smooth' });
+                });
+                this.nextBtn.addEventListener('click', () => {
+                    this.container.scrollBy({ left: this.scrollAmount, behavior: 'smooth' });
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            new VideoModal('videoModal', 'promoVideo', 'videoModalTrigger', 'videoModalClose', 'videoModalContent');
+            new PortfolioSlider('portfolioRow', 'sliderPrevBtn', 'sliderNextBtn');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio</title>
+    <style>
+        body {
+            background-color: #000 !important;
+            color: white;
+            font-family: "Glacial Indifference", Arial, sans-serif;
+            /* Thiết lập hình nền cố định cho trang Portfolio */
+            background-image: url('{{ url_for('static', filename='image/back6.jpg') }}');
+            background-attachment: fixed;
+            background-size: 150%;
+            background-position: center center; 
+            background-repeat: no-repeat;
+        }
+
+        /* Style cho nút Neon Tím */
+        .explore-btn {
+            display: inline-block;
+            padding: 12px 40px;
+            color: #E0AAFF;
+            text-decoration: none;
+            border: 2px solid #C084FC;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: rgba(192, 132, 252, 0.1);
+            transition: all 0.3s ease;
+            text-shadow: 0 0 8px rgba(224, 170, 255, 0.8);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+            margin-top: 20px;
+        }
+
+        .explore-btn:hover {
+            background: rgba(192, 132, 252, 0.2);
+            box-shadow: 0 0 25px rgba(192, 132, 252, 0.7), inset 0 0 10px rgba(192, 132, 252, 0.3);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+
+        .full-screen-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background-color: transparent; 
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+        }
+
+        .portfolio-header {
+            text-align: left;
+            z-index: 1;
+        }
+
+        .portfolio-header h1 {
+            font-size: 64px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .portfolio-header h1 span {
+            color: #d8b4fe;
+            text-shadow: 0 0 10px rgba(216, 180, 254, 0.5);
+        }
+    </style>
+</head>
+<body>
+    {% include 'base/navbar.html' %}
+
+    <div class="full-screen-container" style="padding-top: 120px; justify-content: flex-start;">
+        
+        <!-- Intro Text -->
+        <div class="portfolio-intro" style="width: 100%; text-align: left; margin-bottom: 20px;">
+            <h2 style="font-size: 28px; font-weight: normal; margin: 0;">
+                Oh, you made it to <span style="color: #d8b4fe; text-shadow: 0 0 10px rgba(216, 180, 254, 0.5); font-weight: bold;">Planet P</span> of my universe
+            </h2>
+        </div>
+
+        <!-- Search/Filter Section -->
+        <div class="search-wrapper">
+            <!-- Search Bar Input Area -->
+            <div class="search-bar" id="searchBar" onclick="toggleDropdown(event)">
+                <span id="searchPlaceholder" class="search-placeholder">Choose tools for more precise search...</span>
+                <div id="selectedChips" class="chips-container"></div>
+                <div class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+            </div>
+
+            <!-- Dropdown List (Hidden by default) -->
+            <div id="toolsDropdown" class="tools-dropdown hidden">
+                {% for tool in tools %}
+                <div class="tool-option" onclick="addTool('{{ tool }}', event)">
+                    {{ tool }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Section Title -->
+        <h1 style="text-align: center; font-size: 48px; margin-bottom: 40px; font-weight: 300;">
+            Let's go into <span style="color: #E0AAFF; text-shadow: 0 0 15px rgba(224, 170, 255, 0.8); font-weight: bold;">my project</span>
+        </h1>
+
+        <!-- Dynamic Project Grid -->
+        <div class="project-grid">
+            {% for project in projects %}
+            {# Lấy phần tên file cuối cùng (ví dụ: AirBnB) -> lowercase -> cộng với _project #}
+            <a href="{{ url_for(project.path.split('/')[-1].lower() + '_project') }}" class="project-card" data-tools='{{ project.meta.tools|tojson }}'>
+                <img src="{{ url_for('static', filename=project.meta.dashboard_image) }}" alt="{{ project.title }}">
+                <div class="project-info">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.meta.tools|join(', ') }} Analysis</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <style>
+        /* Container Position */
+        .search-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative; /* Để dropdown bám theo */
+            z-index: 100;
+        }
+
+        /* Search Bar Styling */
+        .search-bar {
+            width: 100%; /* Kéo dài hết margin của container */
+            min-height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(216, 180, 254, 0.5);
+            border-radius: 30px; /* Bo tròn hoàn toàn dạng capsule */
+            display: flex;
+            align-items: center;
+            padding: 5px 30px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .search-bar:hover, .search-bar.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #d8b4fe;
+            box-shadow: 0 0 15px rgba(216, 180, 254, 0.2);
+        }
+
+        /* Placeholder Text */
+        .search-placeholder {
+            color: #aaa;
+            font-size: 18px;
+            font-style: italic;
+            pointer-events: none; /* Click xuyên qua */
+        }
+
+        .search-placeholder.hidden {
+            display: none;
+        }
+
+        /* Chips Container */
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-grow: 1; /* Đẩy icon search sang phải */
+        }
+
+        /* Individual Chip Styling */
+        .chip {
+            background: rgba(216, 180, 254, 0.2);
+            border: 1px solid #d8b4fe;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .chip-close {
+            cursor: pointer;
+            font-weight: bold;
+            color: #E0AAFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .chip-close:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        /* Search Icon */
+        .search-icon {
+            margin-left: auto;
+            color: #d8b4fe;
+            opacity: 0.8;
+            padding-left: 15px;
+        }
+
+        /* Dropdown Styling */
+        .tools-dropdown {
+            position: absolute;
+            top: 70px; /* Ngay dưới search bar */
+            width: 100%; /* Khớp với độ dài search bar */
+            background: #1a1a1a;
+            border: 1px solid rgba(216, 180, 254, 0.3);
+            border-radius: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .tools-dropdown.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .tool-option {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            color: #ddd;
+            transition: background 0.2s;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .tool-option:hover {
+            background: rgba(216, 180, 254, 0.15);
+            color: white;
+        }
+
+        .tool-option.hidden {
+            display: none;
+        }
+
+        /* Project Grid Styles (Keep Existing) */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 100%;
+            padding-bottom: 50px;
+        }
+        
+        .project-card {
+            position: relative;
+            background: #1a1a1a;
+            height: 300px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .project-card.hidden {
+            display: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .project-card:not(.hidden) {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(216, 180, 254, 0.3);
+            z-index: 10;
+        }
+
+        .project-card:hover img {
+            opacity: 0.6;
+        }
+
+        .project-card:hover .project-info {
+            opacity: 1;
+        }
+
+        .project-info h3 {
+            margin: 0;
+            font-size: 18px; 
+            color: #E0AAFF;
+            text-transform: uppercase;
+        }
+
+        .project-info p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+    </style>
+
+    <script>
+        let selectedTools = new Set();
+
+        // Toggle Dropdown Visibility
+        function toggleDropdown(event) {
+            const dropdown = document.getElementById('toolsDropdown');
+            const searchBar = document.getElementById('searchBar');
+            
+            // Toggle class open
+            dropdown.classList.toggle('open');
+            searchBar.classList.toggle('active');
+
+            event.stopPropagation(); // Ngăn click lan ra ngoài
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('toolsDropdown');
+            const searchBar = document.getElementById('searchBar');
+            
+            if (!searchBar.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('open');
+                searchBar.classList.remove('active');
+            }
+        });
+
+        // Add Tool
+        function addTool(tool, event) {
+            event.stopPropagation(); // Prevent closing dropdown immediately
+            
+            if (selectedTools.has(tool)) return;
+
+            selectedTools.add(tool);
+            renderChips();
+            updateGrid();
+            
+            // Đóng dropdown sau khi chọn (hoặc có thể giữ nguyên nếu muốn chọn nhiều liên tục)
+            // document.getElementById('toolsDropdown').classList.remove('open');
+        }
+
+        // Remove Tool
+        function removeTool(tool, event) {
+            event.stopPropagation(); // Prevent opening dropdown
+            selectedTools.delete(tool);
+            renderChips();
+            updateGrid();
+        }
+
+        // Render Chips UI
+        function renderChips() {
+            const chipsContainer = document.getElementById('selectedChips');
+            const placeholder = document.getElementById('searchPlaceholder');
+            const dropdownItems = document.querySelectorAll('.tool-option');
+
+            chipsContainer.innerHTML = '';
+
+            if (selectedTools.size > 0) {
+                placeholder.classList.add('hidden');
+                
+                selectedTools.forEach(tool => {
+                    // Create Chip HTML
+                    const chip = document.createElement('div');
+                    chip.className = 'chip';
+                    chip.innerHTML = `
+                        ${tool}
+                        <span class="chip-close" onclick="removeTool('${tool}', event)">&times;</span>
+                    `;
+                    chipsContainer.appendChild(chip);
+                });
+
+            } else {
+                placeholder.classList.remove('hidden');
+            }
+
+            // Hide selected tools in dropdown
+            dropdownItems.forEach(item => {
+                const toolName = item.innerText.trim();
+                if (selectedTools.has(toolName)) {
+                    item.classList.add('hidden');
+                } else {
+                    item.classList.remove('hidden');
+                }
+            });
+        }
+
+        // Update Project Grid based on selection
+        function updateGrid() {
+            const cards = document.getElementsByClassName('project-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
+                
+                if (selectedTools.size === 0) {
+                    card.classList.remove('hidden'); // Show all if no filter
+                } else {
+                    // Logic: Show if project contains ANY of the selected tools
+                    const projectTools = JSON.parse(card.getAttribute('data-tools'));
+                    const filterArray = Array.from(selectedTools);
+                    
+                    const hasMatch = filterArray.some(filterTool => projectTools.includes(filterTool));
+
+                    if (hasMatch) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            }
+        }
+    </script>
+</html>

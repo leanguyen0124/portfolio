@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact & Playground</title>
+    <!-- CDN Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script> <!-- Thêm jsPDF -->
+    <!-- SheetJS for Excel Support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- jQuery & jQuery UI -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+    <style>
+        body { background-color: #000 !important; color: white; font-family: "Glacial Indifference", sans-serif; overflow: hidden; }
+        .full-screen-container { 
+            width: 100%; 
+            height: 100vh; 
+            padding-top: 100px; 
+            padding-bottom: 30px; 
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+        .contact-wrapper { 
+            display: flex; 
+            width: 98%; 
+            height: 95%;
+            margin: 0 auto; 
+            gap: 15px; 
+            align-items: stretch; 
+        }
+        
+        /* Shared Block Style from Home */
+        .glass-block {
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.1); /* Transparent dark */
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .glass-block:hover {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.3);
+        }
+
+        /* CỘT TRÁI: PLAYGROUND */
+        .playground-section { flex: 3; display: flex; flex-direction: column; }
+        
+        .playground-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-shrink: 0;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+            padding-bottom: 10px;
+        }
+        .playground-header h2 { margin: 0; font-size: 24px; color: #d8b4fe; text-transform: uppercase; text-shadow: 0 0 5px rgba(216, 180, 254, 0.5); }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .control-group { display: flex; flex-direction: column; gap: 4px; min-width: 110px; }
+        .control-group label { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+        .control-select { 
+            padding: 6px 8px; 
+            background-color: #111 !important; 
+            border: 1px solid #444 !important; 
+            color: white !important; 
+            border-radius: 4px; 
+            width: 100%;
+            font-size: 12px;
+        }
+        .control-select::placeholder { color: #666; }
+
+        .upload-btn-wrapper { position: relative; overflow: hidden; display: inline-block; }
+        .btn-upload {
+            border: 1px solid #d8b4fe;
+            color: white;
+            background: rgba(168, 85, 247, 0.2);
+            padding: 0 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex; align-items: center; gap: 5px; white-space: nowrap;
+            font-size: 12px;
+            height: 32px;
+            transition: all 0.3s;
+        }
+        .btn-upload:hover { background: rgba(168, 85, 247, 0.5); box-shadow: 0 0 10px #a855f7; }
+        .upload-btn-wrapper input[type=file] {
+            font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer;
+        }
+
+        .btn-action {
+            height: 32px;
+            border: none; padding: 0 15px; 
+            cursor: pointer; border-radius: 20px; font-weight: bold; white-space: nowrap;
+            font-size: 12px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .btn-add-chart { background: #d8b4fe; color: black; }
+        .btn-add-chart:hover { background: white; box-shadow: 0 0 10px white; }
+        .btn-download { background: transparent; border: 1px solid #d8b4fe; color: #d8b4fe; }
+        .btn-download:hover { background: rgba(216, 180, 254, 0.2); }
+
+        /* AI Explanation full width row */
+        #aiExplanation {
+            width: 100%;
+            font-size: 11px; 
+            color: #d8b4fe; 
+            margin-top: 2px; 
+            display: none; 
+            white-space: pre-wrap; 
+            word-wrap: break-word; 
+            line-height: 1.2;
+        }
+
+        /* WORKSPACE LAYOUT: SIDE-BY-SIDE */
+        .workspace-wrapper {
+            display: flex;
+            gap: 15px;
+            flex-grow: 1;
+            overflow: hidden; /* Prevent outer scroll */
+        }
+
+        /* DATA PANEL SIDEBAR */
+        .data-panel {
+            width: 220px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 10px;
+            display: none; /* Hidden until file upload */
+            flex-direction: column;
+            padding: 15px;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+        .data-panel h4 { margin: 0 0 10px 0; color: #d8b4fe; font-size: 12px; text-transform: uppercase; border-bottom: 1px solid #444; padding-bottom: 5px; }
+        .file-info-text { font-size: 12px; color: #ccc; margin-bottom: 15px; word-break: break-all; }
+        
+        .table-list { display: flex; flex-direction: column; gap: 5px; }
+        .table-item {
+            padding: 5px 8px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 4px;
+            font-size: 11px;
+            color: #ccc;
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        /* CANVAS AREA */
+        .chart-canvas {
+            background: rgba(0, 0, 0, 0.2); 
+            border-radius: 10px;
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            border: 1px dashed rgba(168, 85, 247, 0.3);
+        }
+
+        .placeholder-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #555; text-align: center;
+            pointer-events: none;
+        }
+
+        /* DRAGGABLE CHART CARD */
+        .chart-card {
+            width: 400px;
+            height: 300px;
+            position: absolute;
+            background: #1a1a1a; /* Dark card background */
+            border: 1px solid #444;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            top: 20px; left: 20px;
+        }
+        
+        .chart-header {
+            background: #2a2a2a;
+            color: #d8b4fe;
+            padding: 5px 10px;
+            cursor: move;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+            z-index: 10;
+            flex-shrink: 0; /* Prevent header from shrinking */
+        }
+        .chart-header:hover { background: #333; }
+        
+        .chart-body { 
+            flex-grow: 1; 
+            position: relative; 
+            width: 100%; 
+            height: 100%; /* Force fill */
+        }
+        
+        .btn-close-chart {
+            background: transparent; border: none; color: #ff5f5f; font-weight: bold; cursor: pointer;
+        }
+
+        /* CỘT PHẢI: FORM */
+        .contact-form-section { 
+            flex: 1; 
+            /* inherit glass block styles via class in HTML */
+        }
+        .contact-form-section h3 { margin-top: 0; color: #d8b4fe; text-transform: uppercase; border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 10px; font-size: 20px;}
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        .form-control { 
+            width: 100%; 
+            padding: 10px; 
+            background-color: #111 !important; 
+            border: 1px solid #444 !important; 
+            color: white !important; 
+            border-radius: 4px; 
+            font-size: 13px; 
+            box-sizing: border-box; 
+        }
+        .form-control::placeholder { color: #666; }
+        .form-control:focus { border-color: #a855f7 !important; outline: none; }
+        .btn-submit { 
+            background: #d8b4fe; color: black; border: none; padding: 12px; 
+            cursor: pointer; border-radius: 30px; font-weight: bold; width: 100%; margin-top: auto;
+            transition: all 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-submit:hover { background: white; box-shadow: 0 0 15px rgba(216, 180, 254, 0.6); transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    {% include 'base/navbar.html' %}
+    <div class="full-screen-container">
+        <div class="contact-wrapper">
+            <!-- CỘT TRÁI: INTERACTIVE PLAYGROUND (GLASS BLOCK) -->
+            <div class="playground-section glass-block">
+                <div class="playground-header">
+                    <h2>Interactive Dashboard Playground</h2>
+                    <div style="display:flex; gap:10px;">
+                        <div class="upload-btn-wrapper">
+                            <button class="btn-upload">📂 Upload File</button>
+                            <input type="file" id="fileInput" accept=".csv, .xlsx, .xls" />
+                        </div>
+                        <button class="btn-action btn-download" onclick="downloadPDF()">📥 DOWNLOAD PDF</button>
+                    </div>
+                </div>
+
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <!-- AI Consultant Section -->
+                    <div class="control-group" style="flex-grow: 1; min-width: 250px;">
+                        <label>🤖 AI Consultant</label>
+                        <div style="display: flex; gap: 5px;">
+                            <input type="text" id="aiGoalInput" class="control-select" placeholder="e.g. Show sales trend over time..." style="flex-grow: 1;">
+                            <button class="btn-action btn-add-chart" onclick="askAI()" style="background: #a855f7; color: white;">ASK</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>2. Chart Type</label>
+                        <select id="chartType" class="control-select">
+                            <optgroup label="Basic">
+                                <option value="bar">Bar Chart</option>
+                                <option value="line">Line Chart</option>
+                                <option value="scatter">Scatter Plot</option>
+                                <option value="pie">Pie Chart</option>
+                                <option value="donut">Donut Chart</option>
+                                <option value="bubble">Bubble Chart</option>
+                            </optgroup>
+                            <optgroup label="Statistical">
+                                <option value="histogram">Histogram</option>
+                                <option value="box">Box Plot</option>
+                                <option value="violin">Violin Plot</option>
+                                <option value="heatmap">Heatmap</option>
+                                <option value="density_heatmap">Density Heatmap</option>
+                            </optgroup>
+                            <optgroup label="3D Charts">
+                                <option value="scatter3d">3D Scatter</option>
+                                <option value="mesh3d">3D Mesh</option>
+                            </optgroup>
+                            <optgroup label="Financial & Business">
+                                <option value="funnel">Funnel Chart</option>
+                                <option value="waterfall">Waterfall Chart</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>3. X Axis</label>
+                        <select id="xColumn" class="control-select"><option value="">(Optional)</option></select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>4. Y Axis</label>
+                        <select id="yColumn" class="control-select"><option value="">(Optional)</option></select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>5. Z Axis</label>
+                        <select id="zColumn" class="control-select"><option value="">(Optional)</option></select>
+                    </div>
+
+                    <div style="display:flex; gap:10px; align-self: flex-end; margin-bottom: 2px;">
+                        <button class="btn-action btn-add-chart" onclick="addChartToCanvas()">+ ADD CHART</button>
+                    </div>
+
+                    <!-- AI Suggestion Area at the bottom of the panel -->
+                    <div id="aiExplanation"></div>
+                </div>
+
+                <!-- Workspace Wrapper: SIDE BY SIDE -->
+                <div class="workspace-wrapper">
+                    <!-- Data Panel Sidebar (Left) -->
+                    <div id="dataPanel" class="data-panel">
+                        <h4>File Info</h4>
+                        <div id="displayFileName" class="file-info-text">--</div>
+                        
+                        <!-- Sheet Selector -->
+                        <div style="margin-bottom: 10px;">
+                            <label style="font-size: 10px; color: #aaa; text-transform: uppercase;">Sheet / Table</label>
+                            <select id="sheetSelect" class="control-select" style="margin-top: 3px; font-size: 11px; padding: 4px;">
+                                <option>--</option>
+                            </select>
+                        </div>
+
+                        <h4>Fields</h4>
+                        <div id="fieldList" class="table-list">
+                            <!-- Field items will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Canvas Area (Right) -->
+                    <div id="chartCanvas" class="chart-canvas">
+                        <div id="placeholderText" class="placeholder-text">
+                            <h3>Dashboard Canvas</h3>
+                            <p>1. Upload File &nbsp;→&nbsp; 2. Ask AI &nbsp;→&nbsp; 3. Add Chart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: FORM LIÊN HỆ (GLASS BLOCK) -->
+            <div class="contact-form-section glass-block">
+                <h3>Submit Your Request</h3>
+                {% with m = get_flashed_messages() %}{% if m %}{% for msg in m %}<div style="background:#2196F3; padding:10px; margin-bottom:10px; border-radius:4px;">{{ msg }}</div>{% endfor %}{% endif %}{% endwith %}
+                
+                <form action="{{ url_for('contact') }}" method="POST" enctype="multipart/form-data" style="display: contents;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="fullname" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dashboard Name</label>
+                        <input type="text" name="dashboard_name" class="form-control" placeholder="Project Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message / Note</label>
+                        <textarea name="description" class="form-control" rows="8" placeholder="Describe your dashboard requirement..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Attach Data (Optional)</label>
+                        <input type="file" name="sample_data" class="form-control" accept=".csv,.xlsx,.xls">
+                    </div>
+                    
+                    <!-- Hidden fields -->
+                    <input type="hidden" name="selected_chart_config" id="chartConfigInput">
+                    <input type="hidden" name="action" value="send">
+                    <input type="hidden" name="dashboard_screenshot" id="dashboardScreenshot">
+
+                    <button type="button" onclick="handleFormSubmit()" class="btn-submit">SEND REQUEST</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Tự động reset nút khi quay lại trang (Fix lỗi nút bị disable khi Back)
+        window.addEventListener('pageshow', function(event) {
+            const btn = document.querySelector('.btn-submit');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = "SEND REQUEST";
+                btn.style.opacity = "1";
+            }
+        });
+
+        // Xử lý sự kiện Submit Form (Thủ công)
+        async function handleFormSubmit() {
+            const form = document.querySelector('form');
+            
+            // 1. Validate Form (Bắt buộc nhập liệu)
+            if (!form.checkValidity()) {
+                form.reportValidity(); // Hiển thị lỗi HTML5 chuẩn
+                return;
+            }
+
+            const chartArea = document.getElementById('chartCanvas');
+            const btn = document.querySelector('.btn-submit');
+
+            // --- BẮT ĐẦU QUÁ TRÌNH TẠO PDF (LUÔN CHẠY) ---
+            btn.innerText = "Generating PDF...";
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            // Timeout an toàn 15s (Tăng thời gian cho máy yếu)
+            let isSubmitted = false;
+            const forceSubmit = () => {
+                if (!isSubmitted) { 
+                    isSubmitted = true; 
+                    btn.innerText = "Sending (No PDF)..."; // Báo rõ là gửi không PDF
+                    form.submit(); 
+                }
+            };
+            const timer = setTimeout(forceSubmit, 15000);
+
+            try {
+                // Kiểm tra thư viện
+                if (!window.jspdf) throw new Error("jsPDF library not loaded");
+                if (typeof html2canvas === 'undefined') throw new Error("html2canvas library not loaded");
+
+                // Chụp ảnh
+                const canvas = await html2canvas(chartArea, {
+                    backgroundColor: '#1a1a1a', 
+                    scale: 1, 
+                    useCORS: true,
+                    logging: false
+                });
+                
+                // Nén JPEG
+                const imgData = canvas.toDataURL('image/jpeg', 0.7);
+
+                // Tạo PDF
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('l', 'mm', 'a4');
+                const imgProps = pdf.getImageProperties(imgData);
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+                pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+
+                // Gán dữ liệu PDF Base64
+                const pdfBase64 = pdf.output('datauristring');
+                
+                // Kiểm tra dữ liệu
+                if (pdfBase64.length < 100) throw new Error("Generated PDF is empty");
+
+                document.getElementById('dashboardScreenshot').value = pdfBase64;
+                
+                // Gửi thành công
+                clearTimeout(timer);
+                isSubmitted = true;
+                btn.innerText = "Sending...";
+                form.submit();
+
+            } catch (err) {
+                console.error("PDF Error:", err);
+                alert("Lỗi tạo PDF: " + err.message + "\nForm sẽ được gửi không kèm PDF.");
+                clearTimeout(timer);
+                forceSubmit();
+            }
+        }
+
+        let globalData = [];
+        let globalHeaders = [];
+        let chartCounter = 0;
+        let workbook = null; // Store Excel Workbook
+
+        // 1. Xử lý Upload File (CSV & Excel)
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Show Data Panel
+            const dataPanel = document.getElementById('dataPanel');
+            dataPanel.style.display = 'flex';
+            document.getElementById('displayFileName').innerText = file.name;
+            document.getElementById('placeholderText').style.display = 'none';
+            document.getElementById('fieldList').innerHTML = ''; // Clear old lists
+
+            const fileExt = file.name.split('.').pop().toLowerCase();
+
+            if (fileExt === 'csv') {
+                parseCSV(file);
+            } else if (['xlsx', 'xls'].includes(fileExt)) {
+                parseExcel(file);
+            } else {
+                alert("Unsupported file format. Please use .csv or .xlsx");
+            }
+        });
+
+        // Handle Sheet Change
+        document.getElementById('sheetSelect').addEventListener('change', function() {
+            const sheetName = this.value;
+            if(workbook && sheetName) {
+                loadSheet(sheetName);
+            }
+        });
+
+        function parseCSV(file) {
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function(results) {
+                    // Update Dropdown for CSV (Single Item)
+                    updateSheetDropdown(["Main Data"]);
+                    processData(results.data, results.meta.fields, "Main Data");
+                }
+            });
+        }
+
+        function parseExcel(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const data = new Uint8Array(e.target.result);
+                workbook = XLSX.read(data, {type: 'array'});
+
+                // Get Sheet Names
+                const sheetNames = workbook.SheetNames;
+                updateSheetDropdown(sheetNames);
+                
+                // Load first sheet
+                loadSheet(sheetNames[0]);
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function updateSheetDropdown(names) {
+            const sel = document.getElementById('sheetSelect');
+            sel.innerHTML = '';
+            names.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.innerText = name;
+                sel.appendChild(opt);
+            });
+        }
+
+        function loadSheet(sheetName) {
+            if (!workbook) return;
+            const worksheet = workbook.Sheets[sheetName];
+            const jsonData = XLSX.utils.sheet_to_json(worksheet, {header: 1}); // Array of arrays
+
+            if (jsonData.length === 0) return;
+
+            // Extract headers and data
+            const headers = jsonData[0];
+            const rawData = jsonData.slice(1);
+
+            // Convert array of arrays to array of objects for consistency
+            const mappedData = rawData.map(row => {
+                let obj = {};
+                headers.forEach((h, i) => {
+                    obj[h] = row[i];
+                });
+                return obj;
+            });
+
+            processData(mappedData, headers, sheetName);
+        }
+
+        function processData(data, headers, tableName) {
+            if (!headers || headers.length === 0) {
+                alert("Error: No columns found in " + tableName);
+                return;
+            }
+
+            // 1. Clean Headers
+            globalHeaders = headers.map(h => h ? h.toString().trim() : "Unknown");
+
+            // 2. Clean Data & Convert Numbers
+            globalData = data.map(row => {
+                let newRow = {};
+                globalHeaders.forEach((header, index) => {
+                    // Handle case where row might look different in CSV vs Excel
+                    // In mappedData above (Excel), we use key access. 
+                    // In CSV, row is already an object.
+                    let val = row[header] !== undefined ? row[header] : (row[index] !== undefined ? row[index] : null);
+
+                    if (typeof val === 'string') {
+                        let cleanVal = val.replace(/[\$,]/g, '');
+                        if (!isNaN(cleanVal) && cleanVal.trim() !== "") {
+                            val = parseFloat(cleanVal);
+                        }
+                    }
+                    newRow[header] = val;
+                });
+                return newRow;
+            });
+
+            console.log(`Loaded ${tableName}:`, globalHeaders);
+            renderFieldList(globalHeaders, globalData);
+            updateDropdownOptions(globalHeaders);
+        }
+
+        function renderFieldList(headers, data) {
+            const listContainer = document.getElementById('fieldList');
+            listContainer.innerHTML = '';
+            
+            // Check first row to guess types
+            const firstRow = data[0] || {};
+
+            headers.forEach(h => {
+                const item = document.createElement('div');
+                item.className = 'table-item';
+                
+                // Simple type guessing
+                const val = firstRow[h];
+                const isNumber = typeof val === 'number';
+                const icon = isNumber ? '#' : 'Abc';
+                const color = isNumber ? '#a855f7' : '#3b82f6';
+
+                item.innerHTML = `<span style="color:${color}; font-weight:bold; font-size:10px; width:20px;">${icon}</span> ${h}`;
+                listContainer.appendChild(item);
+            });
+        }
+
+        function updateDropdownOptions(headers) {
+            const selects = ['xColumn', 'yColumn', 'zColumn'];
+            
+            selects.forEach(id => {
+                const sel = document.getElementById(id);
+                sel.innerHTML = '<option value="">(Optional)</option>';
+                headers.forEach(h => {
+                    sel.innerHTML += `<option value="${h}">${h}</option>`;
+                });
+            });
+            
+            // Auto select defaults
+            if (headers.length > 0) document.getElementById('xColumn').selectedIndex = 1;
+            if (headers.length > 1) document.getElementById('yColumn').selectedIndex = 2;
+        }
+
+        // 2. Logic Thêm Biểu Đồ Nâng Cao
+        async function downloadPDF() {
+            const canvasDiv = document.getElementById('chartCanvas');
+            if (canvasDiv.querySelectorAll('.chart-card').length === 0) {
+                alert("Canvas is empty! Add some charts first.");
+                return;
+            }
+            
+            // Dùng html2canvas chụp lại (Scale 1 + JPEG)
+            const canvas = await html2canvas(canvasDiv, { backgroundColor: '#1a1a1a', scale: 1 });
+            const imgData = canvas.toDataURL('image/jpeg', 0.7);
+            
+            // Tạo PDF bằng jsPDF
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('l', 'mm', 'a4'); // Landscape (Ngang)
+            
+            const imgProps = pdf.getImageProperties(imgData);
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+            
+            pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save('My_Dashboard.pdf');
+        }
+
+        function addChartToCanvas() {
+            if (globalData.length === 0) {
+                alert("Please upload a file first!");
+                return;
+            }
+
+            chartCounter++;
+            const type = document.getElementById('chartType').value;
+            const xCol = document.getElementById('xColumn').value;
+            const yCol = document.getElementById('yColumn').value;
+            const zCol = document.getElementById('zColumn').value;
+            
+            // Lấy dữ liệu
+            const xData = xCol ? globalData.map(d => d[xCol]) : [];
+            const yData = yCol ? globalData.map(d => d[yCol]) : [];
+            const zData = zCol ? globalData.map(d => d[zCol]) : [];
+
+            console.log(`Plotting ${type}: X=${xCol}, Y=${yCol}, Z=${zCol}`);
+
+            // --- BUILD TRACE ---
+            let trace = {
+                type: type,
+                marker: { color: '#a855f7' }
+            };
+
+            switch (type) {
+                case 'pie':
+                case 'donut':
+                    trace.type = 'pie';
+                    trace.labels = xData.length ? xData : ["A", "B"];
+                    trace.values = yData.length ? yData : [1, 1];
+                    if (type === 'donut') trace.hole = 0.4;
+                    break;
+                
+                case 'bubble':
+                    trace.type = 'scatter';
+                    trace.mode = 'markers';
+                    trace.x = xData;
+                    trace.y = yData;
+                    trace.marker = {
+                        size: zData.length ? zData : 10,
+                        sizemode: 'area',
+                        sizeref: 2.0 * Math.max(...(zData.length ? zData : [10])) / (40**2),
+                        color: zData.length ? zData : '#a855f7',
+                        colorscale: 'Viridis',
+                        showscale: true
+                    };
+                    break;
+
+                case 'scatter3d':
+                case 'mesh3d':
+                    trace.type = type;
+                    trace.x = xData;
+                    trace.y = yData;
+                    trace.z = zData.length ? zData : xData.map(v => 0);
+                    trace.mode = 'markers';
+                    trace.marker = { size: 5, color: zData, colorscale: 'Viridis' };
+                    break;
+
+                case 'heatmap':
+                case 'density_heatmap':
+                    trace.type = type;
+                    trace.x = xData;
+                    trace.y = yData;
+                    trace.z = zData;
+                    trace.colorscale = 'Viridis';
+                    break;
+
+                case 'histogram':
+                    trace.x = xCol ? xData : yData; 
+                    trace.marker.color = '#a855f7';
+                    break;
+
+                case 'box':
+                case 'violin':
+                    trace.y = yData; 
+                    trace.x = xData; 
+                    trace.boxpoints = 'all';
+                    trace.jitter = 0.3;
+                    break;
+
+                case 'funnel':
+                case 'waterfall':
+                    trace.type = type;
+                    trace.y = xData; 
+                    trace.x = yData; 
+                    break;
+
+                default: // Bar, Line, Scatter
+                    trace.type = type;
+                    trace.x = xData;
+                    trace.y = yData;
+                    if (type === 'scatter') trace.mode = 'markers';
+                    if (type === 'line') trace.mode = 'lines+markers';
+                    if (zCol) {
+                        trace.marker.color = zData;
+                        trace.marker.showscale = true;
+                    }
+            }
+
+            // --- BUILD LAYOUT ---
+            const chartId = `chart_${chartCounter}`;
+            const card = document.createElement('div');
+            card.className = 'chart-card';
+            card.style.top = (20 + (chartCounter * 20)) + 'px';
+            card.style.left = (20 + (chartCounter * 20)) + 'px';
+            
+            let titleStr = type.toUpperCase();
+            if (xCol) titleStr += ` by ${xCol}`;
+
+            card.innerHTML = `
+                <div class="chart-header">
+                    <span>${titleStr}</span>
+                    <button class="btn-close-chart" onclick="this.parentElement.parentElement.remove()">×</button>
+                </div>
+                <div id="${chartId}" class="chart-body"></div>
+            `;
+            
+            document.getElementById('chartCanvas').appendChild(card);
+
+            $(card).draggable({ handle: ".chart-header", containment: "parent" })
+                   .resizable({
+                       stop: function() { Plotly.Plots.resize(chartId); }
+                   });
+
+            let layout = {
+                margin: { t: 30, b: 30, l: 40, r: 20 },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                xaxis: { title: xCol, automargin: true },
+                yaxis: { title: yCol, automargin: true }
+            };
+            
+            if (type.includes('3d')) {
+                layout.scene = {
+                    xaxis: { title: xCol },
+                    yaxis: { title: yCol },
+                    zaxis: { title: zCol }
+                };
+            }
+
+            Plotly.newPlot(chartId, [trace], layout, {responsive: true, displayModeBar: false});
+        }
+
+        async function askAI() {
+            const goal = document.getElementById('aiGoalInput').value;
+            const explanationDiv = document.getElementById('aiExplanation');
+            
+            if (!goal.trim()) {
+                alert("Please enter a goal for the AI.");
+                return;
+            }
+
+            if (globalHeaders.length === 0) {
+                alert("Please upload a file first so the AI knows your data fields.");
+                return;
+            }
+
+            explanationDiv.style.display = 'block';
+            explanationDiv.innerText = "Thinking...";
+            explanationDiv.style.color = "#ccc";
+
+            try {
+                const response = await fetch('/api/recommend-chart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fields: globalHeaders, goal: goal })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    explanationDiv.innerText = "Error: " + data.error;
+                    explanationDiv.style.color = "#ef4444";
+                    return;
+                }
+
+                // Reset all axis selections before applying new ones
+                document.getElementById('xColumn').value = "";
+                document.getElementById('yColumn').value = "";
+                document.getElementById('zColumn').value = "";
+
+                // Apply recommendations
+                if (data.chart_type) document.getElementById('chartType').value = data.chart_type;
+                if (data.x_axis) setSelectValue('xColumn', data.x_axis);
+                if (data.y_axis) setSelectValue('yColumn', data.y_axis);
+                if (data.z_axis) setSelectValue('zColumn', data.z_axis);
+
+                explanationDiv.innerHTML = `
+                    <div style="margin-bottom: 2px;"><strong style="color: #fff;">💡 Suggestion:</strong> ${data.explanation}</div>
+                    <div><strong style="color: #fff;">📖 Guide:</strong> ${data.how_to_read}</div>
+                `;
+                explanationDiv.style.color = "#d8b4fe";
+
+            } catch (err) {
+                console.error(err);
+                explanationDiv.innerText = "Failed to connect to AI.";
+                explanationDiv.style.color = "#ef4444";
+            }
+        }
+
+        function setSelectValue(selectId, value) {
+            const select = document.getElementById(selectId);
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === value) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

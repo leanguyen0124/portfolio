@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-left">
+            <a href="{{ url_for('home') }}">
+                <div id="logo-name">LEA NGUYEN</div>
+            </a>
+        </div>
+        <div class="navbar-right">
+            <ul class="navbar-list">
+                <li><a id="menu-portfolio" href="{{ url_for('portfolio')}}">PORTFOLIO</a></li>
+                <li><a id="menu-excel" href="{{ url_for('excel_challenge_list')}}">EXCEL CHALLENGE</a></li>
+                <li><a id="menu-contact" href="{{ url_for('contact')}}">CONTACT</a></li>
+                
+                {% if current_user.is_authenticated %}
+                    {% if current_user.is_admin %}
+                        <li><a href="/admin" style="font-size: 14px; border: 1px solid #d8b4fe; color: #d8b4fe; padding: 5px 15px; margin-left: 5px;">ADMIN PANEL</a></li>
+                        <li><a href="{{ url_for('logout') }}" style="font-size: 14px; border: 1px solid #444; padding: 5px 15px; margin-left: 5px;">LOGOUT</a></li>
+                    {% else %}
+                        <li>
+                            <a href="{{ url_for('profile') }}" style="color: #aaa; font-size: 14px; margin-left: 10px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">
+                                Hi, {{ current_user.user_name }}
+                            </a>
+                        </li>
+                        <li><a href="{{ url_for('logout') }}" style="font-size: 14px; border: 1px solid #444; padding: 5px 15px; margin-left: 5px;">LOGOUT</a></li>
+                    {% endif %}
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" style="font-size: 14px; border: 1px solid #a855f7; padding: 5px 15px; margin-left: 5px;">LOGIN</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+</nav>

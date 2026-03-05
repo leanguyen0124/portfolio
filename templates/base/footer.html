@@ -1,0 +1,76 @@
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-col about">
+            <h3 class="footer-logo">Lea Nguyen</h3>
+            <p class="footer-desc">
+                Enthusiast data analyst.<br>Strived to deliver the best insights for your business.
+            </p>
+        </div>
+
+        <div class="footer-col links">
+            <h3>Links</h3>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col contact">
+            <h3>Contact</h3>
+            <div class="contact-info">
+                <p>Email: khanhlinh1024.work@gmail.com</p>
+                <p>Phone: +84 946 317 529</p>
+                <p>Address: Ha Noi, Viet Nam</p>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .site-footer {
+            padding: 80px 0 50px; /* Tăng padding top để gradient mượt hơn */
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9)); /* Gradient tối dần */
+            color: #fff;
+            font-family: "Glacial Indifference", sans-serif;
+            margin-top: 50px;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr; /* First column wider */
+            gap: 40px;
+            padding: 0 20px;
+        }
+        .footer-col h3 {
+            color: #E0AAFF; /* Light purple to match "Planet P" */
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.3);
+        }
+        .footer-col p, .footer-col a {
+            color: #ccc;
+            font-size: 16px;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</footer>

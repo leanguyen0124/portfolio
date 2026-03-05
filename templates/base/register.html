@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - LeaWeb</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+    <style>
+        body {
+            font-family: "Glacial Indifference", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0e0e0e;
+            color: #e0e0e0;
+            background-image: url("{{ url_for('static', filename='image/back6.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .auth-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-box {
+            width: 400px; 
+            padding: 40px; 
+            background: rgba(26, 26, 26, 0.95); 
+            border-radius: 12px; 
+            border: 1px solid #444; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #1a1a1a;
+            color: white;
+            outline: none;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        input:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+        }
+        button {
+            width: 100%; 
+            padding: 12px; 
+            background: #a855f7; 
+            color: white; 
+            border: none; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 16px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background: #9333ea;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+        }
+        a { color: #d8b4fe; text-decoration: none; transition: 0.3s; }
+        a:hover { color: #fff; text-shadow: 0 0 10px #d8b4fe; }
+    </style>
+</head>
+<body>
+
+    {% include 'base/navbar.html' %}
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2 style="text-align: center; color: #d8b4fe; margin-bottom: 30px; margin-top: 0; font-size: 28px;">Register</h2>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div style="padding: 12px; margin-bottom: 20px; border-radius: 6px; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; font-size: 14px; text-align: center;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <label style="color: #ccc; font-size: 14px; font-weight: bold;">USERNAME</label>
+                <input type="text" name="username" required placeholder="Choose a username">
+
+                <label style="color: #ccc; font-size: 14px; font-weight: bold;">EMAIL</label>
+                <input type="email" name="email" required placeholder="Enter your email">
+                
+                <label style="color: #ccc; font-size: 14px; font-weight: bold;">PASSWORD</label>
+                <input type="password" name="password" required placeholder="Create a password">
+                
+                <button type="submit">REGISTER</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 25px; font-size: 14px; color: #888;">
+                Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

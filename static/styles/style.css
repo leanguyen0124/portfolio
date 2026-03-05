@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/******************************/
+/*         BODY STYLES        */
+/******************************/
+
+body {
+    font-family: "Glacial Indifference", Arial, sans-serif;
+    margin: 0;
+    padding: 0; /* Reset padding to 0 globally, add specific padding to pages if needed */
+    overflow-x: hidden; /* Prevent horizontal scrollbar */
+    background-color: #f5f5f5;
+}
+
+
+/******************************/
+/*           NAVBAR           */
+/******************************/
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    min-height: 100px; 
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%);
+    border-bottom: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    font-size: 15px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* Navbar containers */
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    height: 100px; 
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-left a {
+    text-decoration: none;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Left-side content */
+
+#logo-name{
+    font-size: 18px;
+    color: whitesmoke;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Right-side content */
+.navbar-list {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-list li {
+    float: left;
+    margin-left: 20px;
+}
+
+.navbar-list a {
+    text-decoration: none;
+    color: #e0e0e0;
+    position: relative;
+    padding: 10px 25px;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    border-radius: 50px;
+    border: 1px solid transparent; /* Viền ẩn ban đầu */
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.navbar-list a:not(.menu-selected):hover {
+    color: #E0AAFF;
+    text-shadow: 0 0 10px rgba(224, 170, 255, 0.8);
+    border: 1px solid #a855f7; /* Viền tím mảnh 1px */
+    background: rgba(168, 85, 247, 0.05); /* Nền tím cực nhạt */
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2); /* Glow nhẹ quanh border */
+}
+
+.navbar-list a::before,
+.navbar-list a::after {
+    content: none !important;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.menu-selected {
+    color: #E0AAFF !important;
+    border: 2px solid #C084FC;
+    border-radius: 50px;
+    background: rgba(192, 132, 252, 0.15);
+    box-shadow: 0 0 15px rgba(192, 132, 252, 0.6);
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(224, 170, 255, 0.8);
+}
+
+.menu-selected {
+    color: #E0AAFF !important; /* Tím nhạt neon */
+    border: 2px solid #C084FC; /* Viền tím sáng */
+    border-radius: 50px; /* Bo tròn hoàn toàn (Pill shape) */
+    background: rgba(192, 132, 252, 0.15); /* Nền tím cực nhạt */
+    box-shadow: 0 0 15px rgba(192, 132, 252, 0.6), inset 0 0 10px rgba(192, 132, 252, 0.2); /* Glow cả trong lẫn ngoài */
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(224, 170, 255, 0.8);
+} 
+
+/******************************/
+/*           FOOTER           */
+/******************************/
+
+.site-footer {
+    /* Gradient hòa quyện: Trong suốt về Đen mờ ở đáy */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%);
+    color: #ffffff;
+    padding-top: 80px; /* Tăng khoảng cách để dải gradient mượt hơn */
+    padding-bottom: 40px;
+    margin-top: 0; /* Xóa margin để nó sát với container cuối của Home */
+    position: relative;
+    z-index: 5;
+}
+
+.footer-container {
+    display: flex; /* Sử dụng Flexbox để chia cột */
+    justify-content: space-between; /* Căn đều khoảng cách giữa các cột */
+    flex-wrap: wrap; /* Tự xuống dòng trên màn hình nhỏ */
+    max-width: 1200px;
+    margin: 0 auto; /* Căn giữa màn hình */
+    padding: 0 20px;
+}
+
+.footer-col {
+    flex: 1; /* Mỗi cột chiếm độ rộng bằng nhau */
+    min-width: 250px; /* Đảm bảo không bị co quá nhỏ */
+    margin-bottom: 20px;
+    padding-right: 20px;
+}
+
+/* Style cho tiêu đề cột */
+.footer-col h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #a855f7; /* Màu tím chủ đạo */
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+
+.social-links a {
+    display: inline-block;
+    margin-right: 15px;
+    color: #ccc;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #fff;
+}
+
+
+.footer-col.links ul {
+    list-style: none; /* Bỏ dấu chấm đầu dòng */
+    padding: 0;
+}
+
+.footer-col.links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col.links ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: padding-left 0.3s;
+}
+
+.footer-col.links ul li a:hover {
+    color: #fff;
+    padding-left: 5px; /* Hiệu ứng đẩy nhẹ sang phải khi hover */
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    color: #ccc;
+}
