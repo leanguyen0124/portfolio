@@ -1,4 +1,4 @@
-title: THE EDINBURGH ESCAPE
+title: THE EDINBURGH ESCAPE TEST
 tools: [Excel]
 context_title: A little more <span>context</span>
 dashboard_image: Projects/AirBnB.png
