@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lea Nguyen - Data Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000 !important;
+            color: white;
+            font-family: "Glacial Indifference", Arial, sans-serif;
+            background-image: url('static/image/back1.jpg');
+            background-attachment: fixed;
+            background-size: 115%; 
+            background-position: -50px; 
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /*** NAVBAR ***/
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            margin: 0;
+            min-height: 100px; 
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%);
+            border-bottom: none;
+            font-size: 15px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center; 
+            height: 100px; 
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        #logo-name{
+            font-size: 18px;
+            color: whitesmoke;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .navbar-list {
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-list li {
+            float: left;
+            margin-left: 20px;
+        }
+
+        .navbar-list a {
+            text-decoration: none;
+            color: #e0e0e0;
+            position: relative;
+            padding: 10px 25px;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            border-radius: 50px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .navbar-list a:hover {
+            color: #E0AAFF;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.8);
+            border: 1px solid #a855f7;
+            background: rgba(168, 85, 247, 0.05);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        .menu-selected {
+            color: #E0AAFF !important;
+            border: 2px solid #C084FC;
+            border-radius: 50px;
+            background: rgba(192, 132, 252, 0.15);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.6), inset 0 0 10px rgba(192, 132, 252, 0.2);
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(224, 170, 255, 0.8);
+        }
+
+        /*** HERO ***/
+        .text-highlight {
+            color: #d8b4fe;
+            text-shadow: 0 0 20px rgba(216, 180, 254, 0.8);
+        }
+        .text-bold { font-weight: bold; }
+        .text-normal { font-weight: normal;}
+        .mt-20 { margin-top: 20px; }
+        .mt-40 { margin-top: 40px; }
+        .w-fit { width: fit-content; }
+        .cursor-pointer { cursor: pointer; }
+        
+        .hero-title, .hero-subtitle {
+            font-size: 64px;
+            margin-bottom: 30px;
+            font-family: 'Glacial Indifference', sans-serif;
+        }
+
+        .redirect-btn {
+            display: inline-block;
+            padding: 12px 40px;
+            color: white; 
+            text-decoration: none;
+            border: 2px solid #C084FC; 
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: rgba(192, 132, 252, 0.1);
+            transition: all 0.3s ease;
+            text-shadow: 0 0 8px rgba(224, 170, 255, 0.8);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .redirect-btn:hover {
+            background: rgba(192, 132, 252, 0.2);
+            box-shadow: 0 0 25px rgba(192, 132, 252, 0.7), inset 0 0 10px rgba(192, 132, 252, 0.3);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+
+        .full-screen-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding: 100px 0;
+            background-color: transparent; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .container-hero {
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .container-standard {
+            padding: 150px 10%;
+        }
+
+        .image-text {
+            position: relative;
+            padding-left: 10%;
+            text-align: left;
+            z-index: 2;
+        }
+
+        .section-heading {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 40px;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+
+        .block-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            position: relative; 
+            z-index: 2;
+        }
+
+        .block {
+            border: 2px solid #a855f7;
+            border-radius: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            min-height: 200px;
+            position: relative;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+            transition: transform 0.3s;
+            z-index: 2;
+        }
+
+        .block:hover {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .block-title {
+            color: #d8b4fe;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-left: 5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px rgba(216, 180, 254, 0.5);
+        }
+
+        .skill-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 120px;
+        }
+
+        .skill-level {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+            margin-left: 10px;
+        }
+
+        .level-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .level-row span {
+            width: 28px;
+            height: 28px;
+            background: #222;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .level-row span.active {
+            background: #d8b4fe;
+            box-shadow: 0 0 5px #d8b4fe;
+        }
+
+        .tool-icon-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tool-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .tool-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .portfolio-slider-wrapper {
+            position: relative; 
+            width: 100%; 
+            overflow: visible;
+            z-index: 2;
+        }
+
+        .portfolio-slider-wrapper:hover .slider-btn { opacity: 1; }
+
+        .slider-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            color: white; border: none;
+            background: transparent; font-size: 30px;
+            padding: 5px; font-size: 24px; cursor: pointer;
+            z-index: 10001; border-radius: 50%;
+            transition: 0.3s; opacity: 0;
+        }
+
+        .slider-btn:hover {
+            background: none;
+            color: #d8b4fe;
+        }
+
+        .slider-btn.prev { left: 20px; }
+        .slider-btn.next { right: 20px; }
+
+        .portfolio-preview-row {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            height: 500px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 40px 10% 0px 10%; 
+            scrollbar-width: none;
+        }
+
+        .portfolio-preview-row::-webkit-scrollbar { display: none; }
+
+        .portfolio-card {
+            flex: 0 0 600px;
+            height: 350px;
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: scale(1.01);
+            border-color: #d8b4fe;
+            box-shadow: 0 0 25px rgba(216, 180, 254, 0.7);
+            z-index: 10000;
+        }
+
+        .portfolio-card img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .project-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 15px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white; font-weight: bold; opacity: 0; transition: 0.3s;
+        }
+
+        .portfolio-card:hover .project-overlay { opacity: 1; }
+
+        .note {
+            margin-top: 15px;
+            font-size: 15px;
+            text-align: right;
+            color: #ccc;
+        }
+
+        .note em {
+            display: block;
+        }
+
+        .video-modal {
+            display: none; 
+            position: fixed; 
+            z-index: 9999; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.9); 
+            justify-content: center; 
+            align-items: center;
+        }
+
+        .video-modal.show {
+            display: flex;
+        }
+
+        .video-content {
+            position: relative;
+            width: 80%;
+            max-width: 900px;
+            box-shadow: 0 0 20px rgba(216, 180, 254, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .close-video {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-video:hover { color: #d8b4fe; }
+
+        /*** FOOTER ***/
+        .site-footer {
+            padding: 80px 0 50px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+            color: #fff;
+            font-family: "Glacial Indifference", sans-serif;
+            margin-top: 50px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .footer-col h3 {
+            color: #E0AAFF;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.3);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #ccc;
+            font-size: 16px;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <a href="index.html">
+                    <div id="logo-name">LEA NGUYEN</div>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <ul class="navbar-list">
+                    <li><a href="portfolio.html">PORTFOLIO</a></li>
+                    <li><a href="#excel">EXCEL CHALLENGE</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                    <li><a href="#login" style="font-size: 14px; border: 1px solid #a855f7; padding: 5px 15px; margin-left: 5px;">LOGIN</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section class="full-screen-container container-hero">
+        <div class="image-text"> 
+            <h1 class="hero-title text-normal">Hello,</h1>
+            <h2 class="hero-title text-bold">
+                I'm <span class="text-highlight">Lea Nguyen</span>
+            </h2>
+            <h3 class="hero-subtitle text-normal">Welcome to my data universe</h3>
+            <a href="#skills-section" class="redirect-btn mt-20">LET'S EXPLORE</a>
+        </div>  
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="full-screen-container container-standard" id="skills-section">
+        <h2 class="section-heading">
+            <span class="text-highlight text-bold">SKILLS</span> AND TOOLS
+        </h2>
+        <div class="block-grid">
+            <div class="block">
+                <div class="block-title">DATABASES</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon">
+                        <img src="static/tools/sql.png" alt="SQL Server" style="height: 100px;">
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="block-title">BI TOOLS</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span ></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon-container">
+                        <div class="tool-icon">
+                            <img src="static/tools/tableu.jpg" alt="Tableau" style="height: 35px; margin-right: 5px;">
+                        </div>
+                        <div class="tool-icon">
+                            <img src="static/tools/powerbi.png" alt="Power BI" style="height: 35px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="block-title">EXCEL</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span class="active"></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon">
+                        <img src="static/tools/excel.png" alt="Excel" style="height: 60px;">
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="block-title">CODING</div>
+                <div class="skill-content">
+                    <div class="skill-level">
+                        <div class="level-row"><span></span><span></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span></span></div>
+                        <div class="level-row"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+                    </div>
+                    <div class="tool-icon">
+                        <img src="static/tools/python.png" alt="Python" style="height: 60px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="note">
+            <em>* Skill levels are self-assessed based on experience and proficiency.</em>
+            <em>* Click on the tools to see how I applied them in my projects.</em>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SLIDER SECTION -->
+    <section class="full-screen-container" id="portfolio-intro" style="padding: 150px 0; justify-content: flex-start; padding-top: 100px;">
+        <div style="padding: 0 10%; width: 100%;">
+            <h2 class="section-heading">
+                Take a look at what <span class="text-highlight text-bold">I have created</span>
+            </h2>
+        </div>
+        <div class="portfolio-slider-wrapper">
+            <button class="slider-btn prev" id="sliderPrevBtn">&#10094;</button>
+            <div class="portfolio-preview-row" id="portfolioRow">
+                <a href="airbnb.html" class="portfolio-card">
+                    <img src="static/Projects/AirBnB.png" alt="AirBnB Booking Analysis">
+                    <div class="project-overlay">AirBnB Booking Analysis</div>
+                </a>
+                <a href="samsung.html" class="portfolio-card">
+                    <img src="static/Projects/Price_analys.png" alt="Samsung Price Analysis">
+                    <div class="project-overlay">Samsung Price Analysis</div>
+                </a>
+                <a href="croma.html" class="portfolio-card">
+                    <img src="static/Projects/Croma.png" alt="Croma Retail Analysis">
+                    <div class="project-overlay">Croma Retail Analysis</div>
+                </a>
+                <a href="uber.html" class="portfolio-card">
+                    <img src="static/Projects/Uber.png" alt="Uber Booking Trends">
+                    <div class="project-overlay">Uber Booking Trends</div>
+                </a>
+            </div>
+            <button class="slider-btn next" id="sliderNextBtn">&#10095;</button>
+        </div>
+        <div style="padding: 0 10%; margin-top: 30px; width: 100%">
+            <a href="portfolio.html" class="redirect-btn">SEE MORE</a>
+        </div>
+    </section>
+
+    <!-- EXCEL CHALLENGE SECTION -->
+    <section class="full-screen-container container-standard" id="excel-section">
+        <h2 class="section-heading">
+            See how you can <span class="text-highlight text-bold">practice Excel</span> to create your own dashboard
+        </h2>
+        <div class="block-grid">
+            <div class="block">
+                <div class="block-title">Interactive Spreadsheet</div>
+                <div class="note" style="text-align: left; margin-top: 5px;">Practice directly in the browser</div>
+            </div>
+            <div class="block">
+                <div class="block-title">Real-time Feedback</div>
+                <div class="note" style="text-align: left; margin-top: 5px;">Instant validation of your formulas</div>
+            </div>
+            <div class="block">
+                <div class="block-title">Curated Challenges</div>
+                <div class="note" style="text-align: left; margin-top: 5px;">From basic to advanced scenarios</div>
+            </div>
+            <div class="block cursor-pointer" onclick="alert('Excel Challenge feature available in full Flask app')">
+                <div class="block-title">Start Practice Now <span class="font-20" style="font-size: 20px;">▶</span></div>
+            </div>
+        </div>
+        <a href="#" class="redirect-btn mt-40 w-fit" onclick="alert('Excel Challenge feature available in full Flask app')">Let's practice</a>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="full-screen-container container-standard" id="contact-section">
+        <h2 class="section-heading">
+            Now, let's talk about <span class="text-highlight text-bold">your project</span>
+        </h2>
+        <div class="block-grid">
+            <div class="block">
+                <div class="block-title">Field name & about is enough</div>
+            </div>
+            <div class="block">
+                <div class="block-title">Use AI to suggest KPI & chart</div>
+            </div>
+            <div class="block cursor-pointer" id="videoModalTrigger">
+                <div class="block-title">Live dashboard demo <span class="font-20">▶</span></div>
+            </div>
+            <div class="block">
+                <div class="block-title">Detailed talk about your need</div>
+            </div>
+        </div>
+        <div class="note">    <em> * Click on the cards to see demo  </em>  </div>
+        <a href="#" class="redirect-btn mt-40 w-fit" onclick="alert('Contact form available in full Flask app')">Let's work together</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col about">
+                <h3 class="footer-logo">Lea Nguyen</h3>
+                <p class="footer-desc">
+                    Enthusiast data analyst.<br>Strived to deliver the best insights for your business.
+                </p>
+            </div>
+
+            <div class="footer-col links">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="#contact-section">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p>Email: khanhlinh1024.work@gmail.com</p>
+                    <p>Phone: +84 946 317 529</p>
+                    <p>Address: Ha Noi, Viet Nam</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VIDEO MODAL -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-content" id="videoModalContent">
+            <span class="close-video" id="videoModalClose">&times;</span>
+            <video id="promoVideo" width="100%" controls style="border-radius: 15px; display: block;">
+                <source src="static/Videos/Vid1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Video Modal
+        class VideoModal {
+            constructor(modalId, videoId, triggerId, closeBtnId, contentId) {
+                this.modal = document.getElementById(modalId);
+                this.video = document.getElementById(videoId);
+                this.trigger = document.getElementById(triggerId);
+                this.closeBtn = document.getElementById(closeBtnId);
+                this.content = document.getElementById(contentId);
+                this.init();
+            }
+            init() {
+                if (!this.modal || !this.trigger) return;
+                this.trigger.addEventListener('click', () => this.open());
+                this.closeBtn.addEventListener('click', () => this.close());
+                this.modal.addEventListener('click', (e) => {
+                    if (e.target === this.modal) this.close();
+                });
+                this.content.addEventListener('click', (e) => e.stopPropagation());
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === "Escape") this.close();
+                });
+            }
+            open() {
+                this.modal.style.display = "flex";
+                this.video.play();
+            }
+            close() {
+                this.modal.style.display = "none";
+                this.video.pause();
+                this.video.currentTime = 0;
+            }
+        }
+
+        // Portfolio Slider
+        class PortfolioSlider {
+            constructor(containerId, prevBtnId, nextBtnId) {
+                this.container = document.getElementById(containerId);
+                this.prevBtn = document.getElementById(prevBtnId);
+                this.nextBtn = document.getElementById(nextBtnId);
+                this.scrollAmount = 400;
+                this.init();
+            }
+            init() {
+                if (!this.container || !this.prevBtn || !this.nextBtn) return;
+                this.prevBtn.addEventListener('click', () => {
+                    this.container.scrollBy({ left: -this.scrollAmount, behavior: 'smooth' });
+                });
+                this.nextBtn.addEventListener('click', () => {
+                    this.container.scrollBy({ left: this.scrollAmount, behavior: 'smooth' });
+                });
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            new VideoModal('videoModal', 'promoVideo', 'videoModalTrigger', 'videoModalClose', 'videoModalContent');
+            new PortfolioSlider('portfolioRow', 'sliderPrevBtn', 'sliderNextBtn');
+        });
+    </script>
+</body>
+</html>

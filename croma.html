@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Croma Retail Analysis - Lea Nguyen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000 !important;
+            color: white;
+            font-family: "Glacial Indifference", Arial, sans-serif;
+            background-image: url('static/image/back1.jpg');
+            background-attachment: fixed;
+            background-size: 115%; 
+            background-position: -50px; 
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /*** NAVBAR ***/
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            margin: 0;
+            min-height: 100px; 
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%);
+            border-bottom: none;
+            font-size: 15px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center; 
+            height: 100px; 
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        #logo-name{
+            font-size: 18px;
+            color: whitesmoke;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .navbar-list {
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-list li {
+            float: left;
+            margin-left: 20px;
+        }
+
+        .navbar-list a {
+            text-decoration: none;
+            color: #e0e0e0;
+            position: relative;
+            padding: 10px 25px;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            border-radius: 50px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .navbar-list a:hover {
+            color: #E0AAFF;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.8);
+            border: 1px solid #a855f7;
+            background: rgba(168, 85, 247, 0.05);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 25px;
+            color: #e0e0e0;
+            border: 1px solid rgba(216, 180, 254, 0.5);
+            border-radius: 50px;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            color: #E0AAFF;
+            border-color: #a855f7;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        .content {
+            position: relative;
+            padding: 150px 10%;
+            z-index: 2;
+            min-height: 100vh;
+        }
+
+        .project-title {
+            font-size: 56px;
+            color: #d8b4fe;
+            text-shadow: 0 0 20px rgba(216, 180, 254, 0.8);
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .project-meta {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-label {
+            color: #d8b4fe;
+            font-weight: bold;
+        }
+
+        .project-image {
+            width: 100%;
+            max-width: 1200px;
+            border-radius: 15px;
+            border: 2px solid rgba(216, 180, 254, 0.3);
+            margin: 50px 0;
+            box-shadow: 0 0 30px rgba(216, 180, 254, 0.2);
+        }
+
+        .section {
+            margin: 50px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #E0AAFF;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.5);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .section-content {
+            font-size: 18px;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .insight-box {
+            background: rgba(168, 85, 247, 0.1);
+            border-left: 4px solid #d8b4fe;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+        }
+
+        .insight-box strong {
+            color: #E0AAFF;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #a855f7 0%, #d8b4fe 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /*** FOOTER ***/
+        .site-footer {
+            padding: 80px 0 50px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+            color: #fff;
+            font-family: "Glacial Indifference", sans-serif;
+            margin-top: 50px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .footer-col h3 {
+            color: #E0AAFF;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.3);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #ccc;
+            font-size: 16px;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 100px 5%;
+            }
+            .project-title {
+                font-size: 36px;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <a href="index.html">
+                    <div id="logo-name">LEA NGUYEN</div>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <ul class="navbar-list">
+                    <li><a href="portfolio.html">PORTFOLIO</a></li>
+                    <li><a href="index.html#excel-section">EXCEL CHALLENGE</a></li>
+                    <li><a href="index.html#contact-section">CONTACT</a></li>
+                    <li><a href="#login" style="font-size: 14px; border: 1px solid #a855f7; padding: 5px 15px; margin-left: 5px;">LOGIN</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <a href="portfolio.html" class="back-btn">← Back to Portfolio</a>
+
+        <h1 class="project-title">Croma Retail Analysis</h1>
+
+        <div class="project-meta">
+            <div class="meta-item">
+                <span class="meta-label">Tools:</span>
+                <span>Python, Tableau</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Status:</span>
+                <span style="color: #90EE90;">Completed</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration:</span>
+                <span>4 months</span>
+            </div>
+        </div>
+
+        <img src="static/Projects/Croma.png" alt="Croma Retail Analysis Dashboard" class="project-image">
+
+        <div class="section">
+            <h2 class="section-title">📊 Project Overview</h2>
+            <div class="section-content">
+                This project delivers a deep-dive analysis of Croma retail data including product performance, customer behavior, 
+                and sales trends. Python was used for comprehensive data processing and statistical modeling, while Tableau dashboards 
+                were created for stakeholder communication and decision-making support.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔍 Key Findings</h2>
+            
+            <div class="insight-box">
+                <strong>💡 Product Performance:</strong> Electronics category drives 60% of revenue, with smartphones and laptops 
+                being the top 2 revenue generators. Accessories show highest profit margins at 35%.
+            </div>
+
+            <div class="insight-box">
+                <strong>💡 Customer Behavior:</strong> Repeat customers represent 30% of customer base but drive 55% of total revenue, 
+                indicating strong value in retention programs.
+            </div>
+
+            <div class="insight-box">
+                <strong>💡 Sales Trends:</strong> Q4 peaks with 40% increase in sales volume. Online channel growing at 25% CAGR 
+                vs. offline growth of 8%.
+            </div>
+
+            <div class="insight-box">
+                <strong>💡 Geographic Insights:</strong> Metropolitan areas account for 70% of sales. Tier-2 cities show promising 
+                growth potential with lower market saturation.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📈 Methodology</h2>
+            <div class="section-content">
+                <strong>Data Processing (Python):</strong> Used pandas and NumPy to clean, aggregate, and transform raw transaction 
+                data. Implemented feature engineering for customer segmentation analysis.
+            </div>
+            <div class="section-content">
+                <strong>Statistical Analysis:</strong> Performed RFM (Recency, Frequency, Monetary) analysis, correlation studies, 
+                and trend analysis using SciPy. Built forecasting models for sales prediction.
+            </div>
+            <div class="section-content">
+                <strong>Visualization (Tableau):</strong> Created interactive dashboards with drill-down capabilities, filters, 
+                and calculated fields for real-time business intelligence.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">💼 Business Impact</h2>
+            <div class="section-content">
+                ✓ Identified high-value customer segments for targeted marketing
+                <br>✓ Recommended inventory optimization strategies saving ₹2.5M annually
+                <br>✓ Enabled pricing strategy adjustments improving margins by 5%
+                <br>✓ Supported expansion decisions into Tier-2 markets
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📊 Dataset Details</h2>
+            <div class="section-content">
+                <strong>Transaction Records:</strong> 500,000+
+                <br><strong>Data Period:</strong> 3 years
+                <br><strong>Product Categories:</strong> 50+
+                <br><strong>Store Locations:</strong> 150+
+                <br><strong>Unique Customers:</strong> 100,000+
+            </div>
+        </div>
+
+        <button class="cta-button" onclick="alert('Interactive Dashboard - Available in Full Flask App')">View Tableau Dashboard</button>
+        <button class="cta-button" onclick="alert('Python Analysis - Available in Full Flask App')" style="margin-left: 15px;">View Analysis Code</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col about">
+                <h3 class="footer-logo">Lea Nguyen</h3>
+                <p class="footer-desc">
+                    Enthusiast data analyst.<br>Strived to deliver the best insights for your business.
+                </p>
+            </div>
+
+            <div class="footer-col links">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="index.html#contact-section">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p>Email: khanhlinh1024.work@gmail.com</p>
+                    <p>Phone: +84 946 317 529</p>
+                    <p>Address: Ha Noi, Viet Nam</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio - Lea Nguyen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000 !important;
+            color: white;
+            font-family: "Glacial Indifference", Arial, sans-serif;
+            background-image: url('static/image/back1.jpg');
+            background-attachment: fixed;
+            background-size: 115%; 
+            background-position: -50px; 
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /*** NAVBAR ***/
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            margin: 0;
+            min-height: 100px; 
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%);
+            border-bottom: none;
+            font-size: 15px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center; 
+            height: 100px; 
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        #logo-name{
+            font-size: 18px;
+            color: whitesmoke;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .navbar-list {
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-list li {
+            float: left;
+            margin-left: 20px;
+        }
+
+        .navbar-list a {
+            text-decoration: none;
+            color: #e0e0e0;
+            position: relative;
+            padding: 10px 25px;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            border-radius: 50px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .navbar-list a:hover {
+            color: #E0AAFF;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.8);
+            border: 1px solid #a855f7;
+            background: rgba(168, 85, 247, 0.05);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        .menu-selected {
+            color: #E0AAFF !important;
+            border: 2px solid #C084FC;
+            border-radius: 50px;
+            background: rgba(192, 132, 252, 0.15);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.6), inset 0 0 10px rgba(192, 132, 252, 0.2);
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(224, 170, 255, 0.8);
+        }
+
+        /*** TEXT ***/
+        .text-highlight {
+            color: #d8b4fe;
+            text-shadow: 0 0 20px rgba(216, 180, 254, 0.8);
+        }
+        .text-bold { font-weight: bold; }
+        .text-normal { font-weight: normal;}
+        .mt-20 { margin-top: 20px; }
+        .mt-40 { margin-top: 40px; }
+        .w-fit { width: fit-content; }
+        .cursor-pointer { cursor: pointer; }
+
+        .full-screen-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding: 100px 0;
+            background-color: transparent; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            z-index: 2;
+        }
+
+        .container-standard {
+            padding: 150px 10%;
+            width: 100%;
+        }
+
+        .section-heading {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 40px;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+
+        /*** PORTFOLIO SECTION ***/
+        .search-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .search-bar {
+            width: 100%;
+            min-height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(216, 180, 254, 0.5);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            padding: 5px 30px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .search-bar:hover, .search-bar.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #d8b4fe;
+            box-shadow: 0 0 15px rgba(216, 180, 254, 0.2);
+        }
+
+        .search-placeholder {
+            color: #aaa;
+            font-size: 18px;
+            font-style: italic;
+            pointer-events: none;
+        }
+
+        .search-placeholder.hidden {
+            display: none;
+        }
+
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-grow: 1;
+        }
+
+        .chip {
+            background: rgba(216, 180, 254, 0.2);
+            border: 1px solid #d8b4fe;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .chip-close {
+            cursor: pointer;
+            font-weight: bold;
+            color: #E0AAFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .chip-close:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .search-icon {
+            margin-left: auto;
+            color: #d8b4fe;
+            opacity: 0.8;
+            padding-left: 15px;
+        }
+
+        .tools-dropdown {
+            position: absolute;
+            top: 70px;
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid rgba(216, 180, 254, 0.3);
+            border-radius: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .tools-dropdown.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .tool-option {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            color: #ddd;
+            transition: background 0.2s;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .tool-option:hover {
+            background: rgba(216, 180, 254, 0.15);
+            color: white;
+        }
+
+        .tool-option.hidden {
+            display: none;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 100%;
+            padding-bottom: 50px;
+        }
+        
+        .project-card {
+            position: relative;
+            background: #1a1a1a;
+            height: 300px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .project-card.hidden {
+            display: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .project-card:not(.hidden) {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(216, 180, 254, 0.3);
+            z-index: 10;
+        }
+
+        .project-card:hover img {
+            opacity: 0.6;
+        }
+
+        .project-card:hover .project-info {
+            opacity: 1;
+        }
+
+        .project-info h3 {
+            margin: 0;
+            font-size: 18px; 
+            color: #E0AAFF;
+            text-transform: uppercase;
+        }
+
+        .project-info p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /*** FOOTER ***/
+        .site-footer {
+            padding: 80px 0 50px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+            color: #fff;
+            font-family: "Glacial Indifference", sans-serif;
+            margin-top: 50px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .footer-col h3 {
+            color: #E0AAFF;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.3);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #ccc;
+            font-size: 16px;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <a href="index.html">
+                    <div id="logo-name">LEA NGUYEN</div>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <ul class="navbar-list">
+                    <li><a href="portfolio.html" class="menu-selected">PORTFOLIO</a></li>
+                    <li><a href="#excel">EXCEL CHALLENGE</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                    <li><a href="#login" style="font-size: 14px; border: 1px solid #a855f7; padding: 5px 15px; margin-left: 5px;">LOGIN</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PORTFOLIO SECTION -->
+    <section class="full-screen-container container-standard">
+        <h1 style="text-align: left; font-size: 48px; margin-bottom: 40px; font-weight: 300; margin-top: 50px;">
+            Oh, you made it to <span style="color: #d8b4fe; text-shadow: 0 0 10px rgba(216, 180, 254, 0.5); font-weight: bold;">Planet P</span> of my universe
+        </h1>
+
+        <div class="search-wrapper">
+            <div class="search-bar" id="searchBar" onclick="toggleDropdown(event)">
+                <span id="searchPlaceholder" class="search-placeholder">Choose tools for more precise search...</span>
+                <div id="selectedChips" class="chips-container"></div>
+                <div class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+            </div>
+
+            <div id="toolsDropdown" class="tools-dropdown">
+                <div class="tool-option" onclick="addTool('Excel', event)">Excel</div>
+                <div class="tool-option" onclick="addTool('Python', event)">Python</div>
+                <div class="tool-option" onclick="addTool('Tableau', event)">Tableau</div>
+                <div class="tool-option" onclick="addTool('SQL', event)">SQL</div>
+            </div>
+        </div>
+
+        <h1 style="text-align: center; font-size: 48px; margin-bottom: 40px; font-weight: 300;">
+            Let's go into <span style="color: #E0AAFF; text-shadow: 0 0 15px rgba(224, 170, 255, 0.8); font-weight: bold;">my project</span>
+        </h1>
+
+        <div class="project-grid">
+            <a href="airbnb.html" class="project-card" data-tools='["Excel"]'>
+                <img src="static/Projects/AirBnB.png" alt="AirBnB Booking Analysis">
+                <div class="project-info">
+                    <h3>THE EDINBURGH ESCAPE TEST</h3>
+                    <p>Excel Analysis</p>
+                </div>
+            </a>
+            <a href="samsung.html" class="project-card" data-tools='["SQL", "Python", "Tableau"]'>
+                <img src="static/Projects/Price_analys.png" alt="Samsung Price Analysis">
+                <div class="project-info">
+                    <h3>SAMSUNG PRICE ANALYSIS</h3>
+                    <p>Tableau, SQL, Python Analysis</p>
+                </div>
+            </a>
+            <a href="croma.html" class="project-card" data-tools='["Python", "Tableau"]'>
+                <img src="static/Projects/Croma.png" alt="Croma Retail Analysis">
+                <div class="project-info">
+                    <h3>CROMA RETAIL ANALYSIS</h3>
+                    <p>Python, Tableau Analysis</p>
+                </div>
+            </a>
+            <a href="uber.html" class="project-card" data-tools='["Excel", "Tableau"]'>
+                <img src="static/Projects/Uber.png" alt="Uber Booking Trends">
+                <div class="project-info">
+                    <h3>THE URBAN FLOW</h3>
+                    <p>Excel, Tableau Analysis</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col about">
+                <h3 class="footer-logo">Lea Nguyen</h3>
+                <p class="footer-desc">
+                    Enthusiast data analyst.<br>Strived to deliver the best insights for your business.
+                </p>
+            </div>
+
+            <div class="footer-col links">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p>Email: khanhlinh1024.work@gmail.com</p>
+                    <p>Phone: +84 946 317 529</p>
+                    <p>Address: Ha Noi, Viet Nam</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let selectedTools = new Set();
+
+        function toggleDropdown(event) {
+            const dropdown = document.getElementById('toolsDropdown');
+            const searchBar = document.getElementById('searchBar');
+            dropdown.classList.toggle('open');
+            searchBar.classList.toggle('active');
+            event.stopPropagation();
+        }
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('toolsDropdown');
+            const searchBar = document.getElementById('searchBar');
+            if (!searchBar.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('open');
+                searchBar.classList.remove('active');
+            }
+        });
+
+        function addTool(tool, event) {
+            event.stopPropagation();
+            if (selectedTools.has(tool)) return;
+            selectedTools.add(tool);
+            renderChips();
+            updateGrid();
+        }
+
+        function removeTool(tool, event) {
+            event.stopPropagation();
+            selectedTools.delete(tool);
+            renderChips();
+            updateGrid();
+        }
+
+        function renderChips() {
+            const chipsContainer = document.getElementById('selectedChips');
+            const placeholder = document.getElementById('searchPlaceholder');
+            const dropdownItems = document.querySelectorAll('.tool-option');
+
+            chipsContainer.innerHTML = '';
+
+            if (selectedTools.size > 0) {
+                placeholder.classList.add('hidden');
+                selectedTools.forEach(tool => {
+                    const chip = document.createElement('div');
+                    chip.className = 'chip';
+                    chip.innerHTML = `${tool}<span class="chip-close" onclick="removeTool('${tool}', event)">&times;</span>`;
+                    chipsContainer.appendChild(chip);
+                });
+            } else {
+                placeholder.classList.remove('hidden');
+            }
+
+            dropdownItems.forEach(item => {
+                const toolName = item.innerText.trim();
+                if (selectedTools.has(toolName)) {
+                    item.classList.add('hidden');
+                } else {
+                    item.classList.remove('hidden');
+                }
+            });
+        }
+
+        function updateGrid() {
+            const cards = document.getElementsByClassName('project-card');
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
+                if (selectedTools.size === 0) {
+                    card.classList.remove('hidden');
+                } else {
+                    const projectTools = JSON.parse(card.getAttribute('data-tools'));
+                    const filterArray = Array.from(selectedTools);
+                    const hasMatch = filterArray.some(filterTool => projectTools.includes(filterTool));
+                    if (hasMatch) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
